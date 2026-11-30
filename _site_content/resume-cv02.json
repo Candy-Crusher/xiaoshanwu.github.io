@@ -1,6 +1,6 @@
 {
   "source": "cv/2027-internships/02_Xiaoshan_Wu_NVIDIA_Robotics_JR2025647.tex",
-  "source_git_blob": "299a5a40ecc86b731b0e37e1b19e34d0bce10aca",
+  "source_git_blob": "16636205734a7fd10d33f74c18c522b4f6be33be",
   "graduation": "Aug. 2027",
   "interests": [
     "I am interested in <strong>world models for generalizable robotic planning</strong>: how predictions of the physical world can support reliable action in unfamiliar environments.",
@@ -56,6 +56,15 @@
       "role": "First author",
       "summary": "<span>S4NDBOX bridges visual imagination and robot control through explicit 4D futures, improving <strong>physical plausibility</strong> (+11.2% relative spatiotemporal IoU vs. RGB-only) and enabling <strong>pre-execution geometric verification</strong> (observed +7.9 pp success within three attempts vs. random ordering).</span> <strong>OOD generalization</strong> over RGB-only: <strong>+13.3 pp</strong> success on RoboTwin Hard (clean-only training); <strong>+40.0</strong> task-score points on single-view <strong>zero-shot sim-to-real</strong> settings.",
       "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/sandbox/",
+      "group": 0
+    },
+    {
+      "title": "RoboProbe: Benchmarking Physical Plausibility of Robot World Models",
+      "authors": "Z. Yang<sup>*</sup>, J. Ni<sup>*</sup>, Y. Guo, <strong>X. Wu<sup>†</sup></strong>, and M. Wang.",
+      "venue": "Under review",
+      "role": "Project lead",
+      "summary": "",
+      "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/roboprobe/",
       "group": 0
     },
     {
@@ -131,15 +140,6 @@
       "group": 1
     },
     {
-      "title": "RoboProbe: Benchmarking Physical Plausibility of Robot World Models",
-      "authors": "Z. Yang<sup>*</sup>, J. Ni<sup>*</sup>, Y. Guo, <strong>X. Wu<sup>†</sup></strong>, and M. Wang.",
-      "venue": "Under review",
-      "role": "Project lead",
-      "summary": "",
-      "project_url": "https://arxiv.org/abs/2611.32152",
-      "group": 1
-    },
-    {
       "title": "Efficient and Accurate Neural-Field Reconstruction Using Resistive Memory",
       "authors": "Y. Yu, X. Zhang, S. Wang, …, <strong>X. Wu</strong>, et al.",
       "venue": "<strong>Nature</strong>, 654:642–651, 2026.",
@@ -205,6 +205,7 @@
   ],
   "publication_anchors": [
     "pub-world-action-model",
+    "pub-roboprobe",
     "pub-game",
     "pub-eag3r",
     "pub-videossm",
@@ -213,7 +214,6 @@
     "pub-lifr-v2",
     "pub-spiking-depth",
     "pub-ugg",
-    "pub-roboprobe",
     "pub-neural-field-memory",
     "pub-optigeo",
     "pub-foundationgeo",
