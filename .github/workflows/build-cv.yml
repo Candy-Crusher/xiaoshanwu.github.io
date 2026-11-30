@@ -5,6 +5,8 @@ on:
     branches: [master]
     paths:
       - cv.tex
+      - 'cv/2027-internships/*.tex'
+      - cv/2027-internships/build_all.sh
       - .github/workflows/build-cv.yml
   workflow_dispatch:
 
@@ -18,16 +20,43 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Compile CV
+      - name: Compile main and tailored CVs
         uses: xu-cheng/latex-action@v3
         with:
           root_file: cv.tex
           work_in_root_file_dir: true
+          post_compile: bash cv/2027-internships/build_all.sh
+
+      - name: Verify single-page CVs
+        run: |
+          python - <<'PYTHON'
+          from pathlib import Path
+          import re
+
+          logs = [Path("cv.log")]
+          for source in sorted(Path("cv/2027-internships").glob("*.tex")):
+              logs.append(source.parent / "build" / source.with_suffix(".log").name)
+          for log in logs:
+              output = log.read_text(errors="replace")
+              match = re.search(r"Output written on .*?\((\d+)\s+pages?,\s*\d+\s+bytes\)", output, re.S)
+              if not match or match[1] != "1":
+                  raise SystemExit(f"Expected a one-page PDF for {log.stem}")
+              print(f"{log.stem}: 1 page")
+          PYTHON
 
       - name: Publish stable PDF names
         run: |
           cp cv.pdf Xiaoshan_Wu_CV.pdf
           cp cv.pdf ia8eshfzfsvn.pdf
+
+      - name: Collect PDFs for all versions
+        uses: actions/upload-artifact@v4
+        with:
+          name: cv-pdfs
+          path: |
+            Xiaoshan_Wu_CV.pdf
+            cv/2027-internships/build/*.pdf
+          if-no-files-found: error
 
       - name: Commit generated PDF
         uses: stefanzweifel/git-auto-commit-action@v5

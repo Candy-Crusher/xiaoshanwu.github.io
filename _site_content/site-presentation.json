@@ -305,6 +305,17 @@
       "resources": [],
       "source_title": "Event-Based Depth Prediction With Deep Spiking Neural Network"
     },
+    "pub-roboprobe": {
+      "source_title": "RoboProbe: Benchmarking Physical Plausibility of Robot World Models",
+      "resources": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2611.32152",
+          "home": true,
+          "figure": false
+        }
+      ]
+    },
     "pub-neural-field-memory": {
       "resources": [
         {

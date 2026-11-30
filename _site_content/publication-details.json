@@ -111,6 +111,13 @@
       "resources": [{"label": "Paper", "url": "https://sky-lzy.github.io/UGG-website/assets/ugg-paper.pdf"}],
       "byline": "Amani Kiruga* | Zhiyi Li* | Ruojin Cai* | Hansen Lillemark | Xiaoshan Wu | Ayush Tewari | Yilun Du"
     },
+    "pub-roboprobe": {
+      "source_title": "RoboProbe: Benchmarking Physical Plausibility of Robot World Models",
+      "venue": null, "year": null, "status": "under_review",
+      "tldr": "RoboProbe checks robot videos for five types of physical violation and evaluates its judgments against human labels on RP-Bench.",
+      "sources": ["https://arxiv.org/abs/2611.32152"],
+      "byline": "Zhuoying Yang* | Jiachen Ni* | Yichen Guo | Xiaoshan Wu† | Mengyu Wang"
+    },
     "pub-neural-field-memory": {
       "source_title": "Efficient and Accurate Neural-Field Reconstruction Using Resistive Memory",
       "venue": "Nature", "year": 2026, "status": "published",

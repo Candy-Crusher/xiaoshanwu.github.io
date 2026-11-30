@@ -108,11 +108,13 @@ def parse_cv():
                 venue, role=lines[1].split(r'\hfill',1)
                 note=' '.join(lines[2:])
             else:
-                author, venue=lines[0].split(r'\hfill',1);role='';note=''
+                author, status = lines[0].split(r'\hfill', 1)
+                venue, _, role = status.partition(r'\quad')
+                note = ''
             authors=inline(author)
             authors=re.sub(r'([*†]+)',r'<sup>\1</sup>',authors)
             papers.append(dict(title=plain(inline(title)).rstrip('.'),authors=authors,venue=inline(venue),role=plain(inline(role)),summary=inline(note),project_url=link_match[1] if link_match else None,group=bi))
-    if len(papers)!=15 or sum(p['group']==0 for p in papers)!=8: raise ValueError('Review the paper counts')
+    if len(papers)!=16 or sum(p['group']==0 for p in papers)!=8: raise ValueError('Review the paper counts')
     for paper in papers:
         if 'X.Wu' not in plain(paper['authors']).replace(' ',''): raise ValueError('Author name missing')
     return dict(source=SOURCE,source_git_blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest(),
@@ -366,7 +368,7 @@ def main():
     cv['publication_anchors']=list(papers)
     (ROOT/'_site_content/resume-cv02.json').write_text(json.dumps(cv,ensure_ascii=False,indent=2)+'\n')
     assert all(digest(ROOT/n)==h for n,h in protected.items()), 'A protected CV or project page changed'
-    report={'design':DESIGN,'source':SOURCE,'source_git_blob':cv['source_git_blob'],'publication_count':15,'first_author_count':8,'collaborative_count':7,'homepage_publications':len(papers),'intro_paragraphs':2,'publications_visible_without_javascript':True,'separate_awards_section':True,'resume_embedded_on_home':True,'native_resume_anchor':'#resume','protected_files':protected,'page_roles':{'Home':'Harvard-first biography, a CV02-grounded research narrative, complete publications and inline resume','Legacy Resume':'Hash-preserving redirect to Home; complete CV02 resume as a no-JS fallback','About':'Motivation and future interests','Legacy Research/Publications':'Hash-preserving redirect to Home with a no-JS record'}}
+    report={'design':DESIGN,'source':SOURCE,'source_git_blob':cv['source_git_blob'],'publication_count':len(papers),'first_author_count':sum(p['group']==0 for p in papers.values()),'collaborative_count':sum(p['group']==1 for p in papers.values()),'homepage_publications':len(papers),'intro_paragraphs':2,'publications_visible_without_javascript':True,'separate_awards_section':True,'resume_embedded_on_home':True,'native_resume_anchor':'#resume','protected_files':protected,'page_roles':{'Home':'Harvard-first biography, a CV02-grounded research narrative, complete publications and inline resume','Legacy Resume':'Hash-preserving redirect to Home; complete CV02 resume as a no-JS fallback','About':'Motivation and future interests','Legacy Research/Publications':'Hash-preserving redirect to Home with a no-JS record'}}
     Path('/tmp/personal-site-style-preservation.json').write_text(json.dumps(report,indent=2))
     print(json.dumps({k:v for k,v in report.items() if k!='protected_files'},indent=2))
 
