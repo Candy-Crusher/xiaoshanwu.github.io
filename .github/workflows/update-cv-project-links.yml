@@ -34,7 +34,7 @@ jobs:
           git rev-parse HEAD > /tmp/cv-link-source-commit
           python -m py_compile scripts/update-cv-project-links.py
           python scripts/update-cv-project-links.py --compile
-      - name: Verify the seven public project destinations
+      - name: Verify public project destinations
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -78,7 +78,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add cv.tex cv/2027-internships/*.tex Xiaoshan_Wu_CV.pdf ia8eshfzfsvn.pdf
           if ! git diff --cached --quiet; then
-            git commit -m "Update all CV project links to the seven unified research websites"
+            git commit -m "Update all CV project links to the research websites"
             git pull --rebase origin master
             git push origin HEAD:master
           fi
@@ -106,7 +106,7 @@ jobs:
                       with fitz.open(stream=raw,filetype='pdf') as doc:
                           found={l['uri'] for p in doc for l in p.get_links() if l.get('uri')}
                           if not urls.issubset(found):raise ValueError('Published PDF lacks an expected project link')
-                      print('PASS: public CV is the newly compiled PDF, with all seven canonical project links.')
+                      print('PASS: public CV is the newly compiled PDF, with all canonical project links.')
                       break
               except Exception as error:
                   if attempt==47:raise

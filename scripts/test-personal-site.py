@@ -90,7 +90,10 @@ def static_checks():
     for name in ['index.html', 'research.html', 'publications.html']:
         doc = docs[name]
         items = doc.select('.publication-list > li')
-        assert len(items) == 17 and len(doc.select('.lead-papers > li')) == 8 and len(doc.select('.collaborative-papers > li')) == 9
+        assert len(items) == 17 and len(doc.select('.lead-papers > li')) == 9 and len(doc.select('.collaborative-papers > li')) == 8
+        lead_entries = doc.select('.lead-papers > li')
+        assert all(entry in lead_entries for entry in items if 'project lead' in entry.get('data-author-role', '').lower())
+        assert doc.select_one('#pub-roboprobe .research-links a[href="https://candy-crusher.github.io/xiaoshanwu.github.io/projects/roboprobe/"]').get_text(strip=True) == 'Project'
         for item, paper in zip(items, cv['papers']):
             assert text(item.select_one('.pub-title')) == paper['title']
             assert norm(text(item.select_one('.pub-authors'))) == norm(builder.plain(authors_markup(load_details()['papers'][item['id']], load_details()['profiles'])))

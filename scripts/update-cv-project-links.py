@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://candy-crusher.github.io/xiaoshanwu.github.io/'
 PROJECTS = {
     'sandbox': 'Verifiable 4D World--Action Model for Robust Robot Control.',
+    'roboprobe': 'RoboProbe: Benchmarking Physical Plausibility of Robot World Models.',
     'game': 'GaMe: Geometry as Memory for Multi-View Spatial Reasoning.',
     'videossm': 'VideoSSM: Autoregressive Long Video Generation with Hybrid State-Space Memory.',
     'eag3r': 'EAG3R: Event-Augmented 3D Geometry Estimation for Dynamic and Extreme-Lighting Scenes.',
@@ -224,7 +225,7 @@ def main() -> None:
         new_path.parent.mkdir(parents=True, exist_ok=True)
         old_path.write_text(original); new_path.write_text(revised)
         report['sources'].append({'path': str(relative), 'changed': original != revised,
-                                  'titles_are_plain_text': True, 'project_labels_after_titles': 7,
+                                  'titles_are_plain_text': True, 'project_labels_after_titles': len(PROJECTS),
                                   'paper_labels_removed': sum(is_paper_label(body) for _, _, _, body in hrefs(original)),
                                   'non_link_source_preserved': True,
                                   'before_sha256': hashlib.sha256(original.encode()).hexdigest(),

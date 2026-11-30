@@ -103,7 +103,7 @@ def parse_cv():
             first, rest=item[end:].split(r'\par',1)
             link_match=re.search(r'\\href\{([^}]+)\}', first)
             lines=[l.strip() for l in rest.splitlines() if l.strip()]
-            if bi==0:
+            if lines[0].endswith(r'\par'):
                 author=lines[0].removesuffix(r'\par')
                 venue, role=lines[1].split(r'\hfill',1)
                 note=' '.join(lines[2:])
@@ -114,7 +114,7 @@ def parse_cv():
             authors=inline(author)
             authors=re.sub(r'([*†]+)',r'<sup>\1</sup>',authors)
             papers.append(dict(title=plain(inline(title)).rstrip('.'),authors=authors,venue=inline(venue),role=plain(inline(role)),summary=inline(note),project_url=link_match[1] if link_match else None,group=bi))
-    if len(papers)!=16 or sum(p['group']==0 for p in papers)!=8: raise ValueError('Review the paper counts')
+    if len(papers)!=16 or sum(p['group']==0 for p in papers)!=9: raise ValueError('Review the paper counts')
     for paper in papers:
         if 'X.Wu' not in plain(paper['authors']).replace(' ',''): raise ValueError('Author name missing')
     return dict(source=SOURCE,source_git_blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest(),
@@ -294,13 +294,15 @@ def research_page(cfg, papers, cv, embedded=False):
     content += '</div></section>'
     # Publications are a separate reading level, not a second project catalog.
     content += '<section class="publications-record" id="publications" aria-labelledby="publications-title"><header class="research-heading"><h2 id="publications-title">Publications</h2></header>'
-    content += '<nav class="section-links" aria-label="Publication sections">'+link('#first-author-work','First- &amp; co-first-author work')+link('#collaborative-work','Collaborative work')+'</nav>'
+    content += '<nav class="section-links" aria-label="Publication sections">'+link('#first-author-work','First-author, co-first-author, and project-led work')+link('#collaborative-work','Collaborative work')+'</nav>'
     content += '<span class="anchor-alias" id="projects"></span><span class="anchor-alias" id="selected-research"></span>'
-    for group_idx, heading, anchor in [(0,'First- and Co-first-author Work','first-author-work'),(1,'Collaborative Work','collaborative-work')]:
+    for group_idx, heading, anchor in [(0,'First-Author, Co-First-Author, and Project-Led Work','first-author-work'),(1,'Collaborative Work','collaborative-work')]:
         content += f'<section class="publication-group" aria-labelledby="{anchor}"><h3 class="publication-group-title" id="{anchor}">{heading}</h3>'
         if group_idx == 0:
             content += '<p class="section-note">* Equal contribution · † Project lead. Publication and review status are indicated for each work.</p>'
-        content += '<ol class="publication-list '+('lead-papers' if group_idx == 0 else 'collaborative-papers')+'" start="'+('1' if group_idx==0 else '9')+'">'
+        list_class = 'lead-papers' if group_idx == 0 else 'collaborative-papers'
+        start = 1 if group_idx == 0 else 1 + sum(p['group'] == 0 for p in papers.values())
+        content += f'<ol class="publication-list {list_class}" start="{start}">'
         for id, p in papers.items():
             if p['group'] != group_idx:
                 continue
@@ -368,7 +370,7 @@ def main():
     cv['publication_anchors']=list(papers)
     (ROOT/'_site_content/resume-cv02.json').write_text(json.dumps(cv,ensure_ascii=False,indent=2)+'\n')
     assert all(digest(ROOT/n)==h for n,h in protected.items()), 'A protected CV or project page changed'
-    report={'design':DESIGN,'source':SOURCE,'source_git_blob':cv['source_git_blob'],'publication_count':len(papers),'first_author_count':sum(p['group']==0 for p in papers.values()),'collaborative_count':sum(p['group']==1 for p in papers.values()),'homepage_publications':len(papers),'intro_paragraphs':2,'publications_visible_without_javascript':True,'separate_awards_section':True,'resume_embedded_on_home':True,'native_resume_anchor':'#resume','protected_files':protected,'page_roles':{'Home':'Harvard-first biography, a CV02-grounded research narrative, complete publications and inline resume','Legacy Resume':'Hash-preserving redirect to Home; complete CV02 resume as a no-JS fallback','About':'Motivation and future interests','Legacy Research/Publications':'Hash-preserving redirect to Home with a no-JS record'}}
+    report={'design':DESIGN,'source':SOURCE,'source_git_blob':cv['source_git_blob'],'publication_count':len(papers),'lead_work_count':sum(p['group']==0 for p in papers.values()),'collaborative_count':sum(p['group']==1 for p in papers.values()),'homepage_publications':len(papers),'intro_paragraphs':2,'publications_visible_without_javascript':True,'separate_awards_section':True,'resume_embedded_on_home':True,'native_resume_anchor':'#resume','protected_files':protected,'page_roles':{'Home':'Harvard-first biography, a CV02-grounded research narrative, complete publications and inline resume','Legacy Resume':'Hash-preserving redirect to Home; complete CV02 resume as a no-JS fallback','About':'Motivation and future interests','Legacy Research/Publications':'Hash-preserving redirect to Home with a no-JS record'}}
     Path('/tmp/personal-site-style-preservation.json').write_text(json.dumps(report,indent=2))
     print(json.dumps({k:v for k,v in report.items() if k!='protected_files'},indent=2))
 

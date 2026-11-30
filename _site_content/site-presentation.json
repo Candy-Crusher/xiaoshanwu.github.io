@@ -139,6 +139,23 @@
       "source_title": "Verifiable 4D World–Action Model for Robust Robot Control",
       "media_source": "Original cover-video source and poster from projects/sandbox/index.html; restored byte-for-byte from pre-deletion Git history."
     },
+    "pub-roboprobe": {
+      "source_title": "RoboProbe: Benchmarking Physical Plausibility of Robot World Models",
+      "resources": [
+        {
+          "label": "Project",
+          "url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/roboprobe/",
+          "home": true,
+          "figure": false
+        },
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2611.32152",
+          "home": true,
+          "figure": false
+        }
+      ]
+    },
     "pub-game": {
       "resources": [
         {
@@ -304,17 +321,6 @@
     "pub-spiking-depth": {
       "resources": [],
       "source_title": "Event-Based Depth Prediction With Deep Spiking Neural Network"
-    },
-    "pub-roboprobe": {
-      "source_title": "RoboProbe: Benchmarking Physical Plausibility of Robot World Models",
-      "resources": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.32152",
-          "home": true,
-          "figure": false
-        }
-      ]
     },
     "pub-neural-field-memory": {
       "resources": [
