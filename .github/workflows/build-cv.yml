@@ -29,19 +29,22 @@ jobs:
 
       - name: Verify single-page CVs
         run: |
-          python - <<'PYTHON'
+          python -m pip install --quiet --target "$RUNNER_TEMP/cv-check" pypdf
+          PYTHONPATH="$RUNNER_TEMP/cv-check" python - <<'PYTHON'
           from pathlib import Path
-          import re
+          from pypdf import PdfReader
 
-          logs = [Path("cv.log")]
-          for source in sorted(Path("cv/2027-internships").glob("*.tex")):
-              logs.append(source.parent / "build" / source.with_suffix(".log").name)
-          for log in logs:
-              output = log.read_text(errors="replace")
-              match = re.search(r"Output written on .*?\((\d+)\s+pages?,\s*\d+\s+bytes\)", output, re.S)
-              if not match or match[1] != "1":
-                  raise SystemExit(f"Expected a one-page PDF for {log.stem}")
-              print(f"{log.stem}: 1 page")
+          directory = Path("cv/2027-internships")
+          pdfs = [Path("cv.pdf"), *(directory / "build" / p.with_suffix(".pdf").name
+                                    for p in sorted(directory.glob("*.tex")))]
+          failures = []
+          for pdf in pdfs:
+              pages = PdfReader(pdf).pages
+              print(f"{pdf.stem}: {len(pages)} page(s)")
+              if len(pages) != 1:
+                  failures.append(f"{pdf.stem}: {pages[-1].extract_text()[:160]}")
+          if failures:
+              raise SystemExit("Content on extra pages:\n" + "\n".join(failures))
           PYTHON
 
       - name: Publish stable PDF names
