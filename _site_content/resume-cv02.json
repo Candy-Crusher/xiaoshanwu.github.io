@@ -1,6 +1,6 @@
 {
   "source": "cv/2027-internships/02_Xiaoshan_Wu_NVIDIA_Robotics_JR2025647.tex",
-  "source_git_blob": "06b46727206e4de4d68542ba50e07b95aa2e8951",
+  "source_git_blob": "299a5a40ecc86b731b0e37e1b19e34d0bce10aca",
   "graduation": "Aug. 2027",
   "interests": [
     "I am interested in <strong>world models for generalizable robotic planning</strong>: how predictions of the physical world can support reliable action in unfamiliar environments.",
@@ -131,6 +131,15 @@
       "group": 1
     },
     {
+      "title": "RoboProbe: Benchmarking Physical Plausibility of Robot World Models",
+      "authors": "Z. Yang<sup>*</sup>, J. Ni<sup>*</sup>, Y. Guo, <strong>X. Wu<sup>†</sup></strong>, and M. Wang.",
+      "venue": "Under review",
+      "role": "Project lead",
+      "summary": "",
+      "project_url": "https://arxiv.org/abs/2611.32152",
+      "group": 1
+    },
+    {
       "title": "Efficient and Accurate Neural-Field Reconstruction Using Resistive Memory",
       "authors": "Y. Yu, X. Zhang, S. Wang, …, <strong>X. Wu</strong>, et al.",
       "venue": "<strong>Nature</strong>, 654:642–651, 2026.",
@@ -204,6 +213,7 @@
     "pub-lifr-v2",
     "pub-spiking-depth",
     "pub-ugg",
+    "pub-roboprobe",
     "pub-neural-field-memory",
     "pub-optigeo",
     "pub-foundationgeo",
