@@ -38,7 +38,8 @@ def static_checks():
     raw_cv = builder.core.parse_cv()
     visible_by_title = {p['title']: p for p in cv['papers']}
     assert len(visible_by_title) == len(cv['papers']) == 17
-    assert [p['title'] for p in cv['papers'] if p['title'] != 'UGG: Unified Generative Geometry Model'] == [p['title'] for p in raw_cv['papers']]
+    ugg = 'UGG: Unified Generative Geometry Model'
+    assert [p['title'] for p in cv['papers'] if p['title'] != ugg] == [p['title'] for p in raw_cv['papers'] if p['title'] != ugg]
     for original in raw_cv['papers']:
         visible = visible_by_title[original['title']]
         expected = 'Under review' if 'under review' in builder.plain(original['venue']).lower() else original['venue']

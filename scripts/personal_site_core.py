@@ -1,3 +1,4 @@
+import json
 #!/usr/bin/env python3
 """Build a Home/Research/Resume page and About from CV02 facts.
 
@@ -55,7 +56,7 @@ def inline(s, graduation=''):
         elif cmd == 'ExpectedGraduation': out.append(graduation)
         elif cmd in ('selectfont','bfseries','dashitem','relax'): pass
         elif cmd in ('par','quad','hfill','enspace',' ', ',', ';'): out.append(' ')
-        elif cmd in ('textdagger','ldots','textperiodcentered'): out.append({'textdagger':'†','ldots':'…','textperiodcentered':'·'}[cmd])
+        elif cmd in ('textdagger','textdaggerdbl','ldots','textperiodcentered'): out.append({'textdagger':'†','textdaggerdbl':'‡','ldots':'…','textperiodcentered':'·'}[cmd])
         elif cmd in ('&','%','_','#','$','{','}'): out.append(html.escape(cmd))
         else: raise ValueError('Unsupported TeX command: ' + cmd)
     return re.sub(r'\s+', ' ', ''.join(out).replace('---','—').replace('--','–')).strip()
@@ -83,7 +84,7 @@ def parse_cv():
     match = re.search(r'\\newcommand\{\\ExpectedGraduation\}\{',s)
     graduation = inline(group(s, match.end()-1)[0])
     interests = [inline(l) for l in section(s,'Research Interests').splitlines() if l.strip()]
-    if len(interests) != 4: raise ValueError('Review the Research Interests paragraph structure')
+    if not 1 <= len(interests) <= 6: raise ValueError('Review the Research Interests paragraph structure')
     education = []
     for m in re.finditer(r'\\begin\{tabularx\}[^\n]*\n(.*?)\\end\{tabularx\}(.*?)(?=\\begin\{tabularx\}|\Z)', section(s,'Education'), re.S):
         rows = re.split(r'\\\\\[[^]]*\]', m[1])
@@ -94,7 +95,11 @@ def parse_cv():
         education.append(dict(school=plain(inline(school)),location=plain(inline(location)),role=plain(inline(role)),dates=plain(inline(dates)),details=details))
     if len(education)!=3: raise ValueError('Expected the three education/research entries in CV 02')
     skills = [inline(x) for x in section(s,'Technical Skills').split(r'\par') if x.strip()]
-    awards = [inline(x) for x in section(s,'Selected Awards').replace(r'\par',';').split(';') if x.strip()]
+    if '\\cvsection{Selected Awards}' in s:
+        awards = [inline(x) for x in section(s,'Selected Awards').replace(r'\par',';').split(';') if x.strip()]
+    else:
+        # The CV folds honors into Education; the website keeps its approved awards list.
+        awards = json.loads((ROOT/'_site_content/resume-cv02.json').read_text())['awards']
     papers=[]
     blocks=re.findall(r'\\begin\{enumerate\}\[[^]]*\](.*?)\\end\{enumerate\}',section(s,r'Publications \& Preprints'),re.S)
     for bi, block in enumerate(blocks):
@@ -112,12 +117,20 @@ def parse_cv():
             else:
                 author, status = lines[0].split(r'\hfill', 1)
                 venue, _, role = status.partition(r'\quad')
-                note = ''
+                note = ' '.join(lines[1:])
+                note = note[len(r'\pubnote{'):-1] if note.startswith(r'\pubnote{') and note.endswith('}') else note
+                # Roles are marked by superscripts on the author's own name: \textdagger co-senior, \textdaggerdbl project lead.
+                own = re.search(r'\\textbf\{X\. Wu\}\\textsuperscript\{([^}]*)\}', author)
+                marks = own[1] if own else ''
+                if not role.strip() and r'\textdaggerdbl' in marks:
+                    role = 'Co-senior author; project lead' if r'\textdagger\textdaggerdbl' in marks else 'Project lead'
             authors=inline(author)
             # Older CV entries use bare contribution marks. Keep explicit superscripts flat.
+            authors = authors.replace('‡', '')  # the website states the project-lead role in words
             authors = re.sub(r'<sup>([*†]+)</sup>|([*†]+)', lambda m: f'<sup>{m[1] or m[2]}</sup>', authors)
+            authors = authors.replace('<sup></sup>', '')
             papers.append(dict(title=plain(inline(title)).rstrip('.'),authors=authors,venue=inline(venue),role=plain(inline(role)),summary=inline(note),project_url=link_match[1] if link_match else None,group=bi))
-    if len(papers)!=16 or sum(p['group']==0 for p in papers)!=9: raise ValueError('Review the paper counts')
+    if len(papers) not in (16, 17) or sum(p['group']==0 for p in papers)!=9: raise ValueError('Review the paper counts')
     for paper in papers:
         if 'X.Wu' not in plain(paper['authors']).replace(' ',''): raise ValueError('Author name missing')
     return dict(source=SOURCE,source_git_blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest(),

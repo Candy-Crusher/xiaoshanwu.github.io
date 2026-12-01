@@ -56,7 +56,7 @@
     "pub-roboprobe": {
       "source_title": "RoboProbe: Benchmarking Physical Plausibility of Robot World Models",
       "venue": null, "year": null, "status": "under_review",
-      "tldr": "RoboProbe combines tracking, 3D geometry, and visual reasoning to detect five kinds of physical violations in robot videos, achieving an AUROC above 0.85 for each on RP-Bench.",
+      "tldr": "Evaluating the physical plausibility of generated videos for reliable robotic planning by checking five physical laws (contact fidelity, object persistence, solidity, robot deformation, object deformation) with tracking and 3D-geometry evidence plus targeted VLM reasoning, orchestrated by an agent. Every metric exceeds 0.85 AUROC on our human-labeled RP-Bench (891 videos, 239 tasks), beating learned and VLM judges.",
       "sources": ["https://arxiv.org/abs/2611.32152"],
       "byline": "Zhuoying Yang* | Jiachen Ni* | Yichen Guo | Xiaoshan Wu† | Mengyu Wang†"
     },

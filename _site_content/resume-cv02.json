@@ -1,12 +1,9 @@
 {
   "source": "cv/2027-internships/02_Xiaoshan_Wu_NVIDIA_Robotics_JR2025647.tex",
-  "source_git_blob": "c6319be22ba9a974b75bdefa330c7762cc0c1737",
+  "source_git_blob": "4f66fc35cc1c3d97b48910bc6c34b46e8155a063",
   "graduation": "Aug. 2027",
   "interests": [
-    "I am interested in <strong>world models for generalizable robotic planning</strong>: how predictions of the physical world can support reliable action in unfamiliar environments.",
-    "My work develops the perceptual and predictive foundations for this goal, from recovering and retaining spatial evidence to imagining physically plausible 4D futures that guide robot actions and support pre-execution consistency checks.",
-    "My recent world–action model is evaluated through zero-shot sim-to-real transfer.",
-    "I am now interested in <strong>agent–world model co-evolution</strong>: using task-relevant prediction errors to guide interaction and model refinement, while action-conditioned world models support policy evaluation, improvement, and longer-horizon planning."
+    "I work toward <strong>physical intelligence</strong>: agents that reuse prior knowledge to act reliably in unfamiliar environments. A coding agent can run tests and revise, but a robot must often judge an action <em>before</em> taking it, which requires world models whose predictions are both reliable and checkable. My work builds this stack, from event-based perception under extreme motion and lighting (EAG3R, LiFR), spatial reasoning (GaMe), and memory (VideoSSM) up to <strong>verifiable 4D world–action models</strong> (S4NDBOX) that predict geometry and motion explicitly, so imagined outcomes can be checked against candidate actions. Looking ahead, I aim to build a <strong>self-improving robotic cognitive system</strong> that calls vision foundation models at different frequencies and refines this orchestration code across tasks, so each new task costs less to explore and needs less agent reasoning in the loop."
   ],
   "education": [
     {
@@ -51,10 +48,10 @@
   "papers": [
     {
       "title": "Verifiable 4D World–Action Model for Robust Robot Control (S4NDBOX)",
-      "authors": "<strong>X. Wu</strong><sup>*</sup>, R. Cai<sup>*</sup>, Y. Bao, Z. Su, A. Wu, F. Wu, Z. Li, Z. Qi, H. Chen, W. Ye, J. Zhang, K. Zhou, M. Wang, and Y. Du.",
+      "authors": "<strong>X. Wu</strong><sup>*</sup>, R. Cai<sup>*</sup>, Y. Bao, Z. Su, A. Wu, …, M. Wang, and Y. Du.",
       "venue": "Under review",
       "role": "",
-      "summary": "<span>Predicts explicit 4D futures to link visual imagination with robot control and enable pre-execution geometric verification. vs. RGB-only: +11.2% (rel.) spatiotemporal IoU; +13.3 pp success on RoboTwin Hard (clean-only training); +40.0 task score in single-view zero-shot sim-to-real. Verification-based ranking: +7.9 pp success@3 over random ordering.</span>",
+      "summary": "Imagines the future in 4D (RGB, depth, and motion) rather than RGB alone, so robot actions are grounded in explicit geometry and can be checked against the predicted future before execution. Trained only on clean scenes, it beats RGB-only by 13.3 pp on RoboTwin&#x27;s domain-randomized setting and by over 40 task-score points in zero-shot sim-to-real on a Franka arm.",
       "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/sandbox/",
       "group": 0
     },
@@ -63,7 +60,7 @@
       "authors": "Z. Yang<sup>*</sup>, J. Ni<sup>*</sup>, Y. Guo, <strong>X. Wu</strong><sup>†</sup>, and M. Wang<sup>†</sup>.",
       "venue": "Under review",
       "role": "Co-senior author; project lead",
-      "summary": "",
+      "summary": "Evaluating the physical plausibility of generated videos for reliable robotic planning by checking five physical laws (contact fidelity, object persistence, solidity, robot deformation, object deformation) with tracking and 3D-geometry evidence plus targeted VLM reasoning, orchestrated by an agent. Every metric exceeds 0.85 AUROC on our human-labeled RP-Bench (891 videos, 239 tasks), beating learned and VLM judges.",
       "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/roboprobe/",
       "group": 0
     },
@@ -72,16 +69,16 @@
       "authors": "<strong>X. Wu</strong>, X. Lyu, Y. Yu, M. Liu, S. Shi, Z. Wang, and X. Qi.",
       "venue": "Under review",
       "role": "",
-      "summary": "",
+      "summary": "Geometric working memory brings multi-view spatial evidence into vision–language reasoning.",
       "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/game/",
       "group": 0
     },
     {
       "title": "EAG3R: Event-Augmented 3D Geometry Estimation for Dynamic and Extreme-Lighting Scenes",
-      "authors": "<strong>X. Wu</strong>, Y. Yu, X. Lyu, et al.",
+      "authors": "<strong>X. Wu</strong><sup>*</sup>, Y. Yu<sup>*</sup>, X. Lyu, et al.",
       "venue": "<strong>NeurIPS 2025</strong> (<span class=\"highlight\"><strong>Spotlight</strong></span>).",
       "role": "",
-      "summary": "",
+      "summary": "RGB–event fusion recovers scene geometry under fast motion and difficult lighting, including daytime-to-nighttime transfer.",
       "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/eag3r/",
       "group": 0
     },
@@ -90,7 +87,7 @@
       "authors": "<strong>X. Wu</strong>, X. Lyu, Y. Yu, B. Wang, Z. Wang, and X. Qi.",
       "venue": "<strong>ICLR 2026</strong>.",
       "role": "",
-      "summary": "",
+      "summary": "Event-guided propagation and temporal memory keep segmentation up to date between RGB frames, at any query time.",
       "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/lifr-seg/",
       "group": 0
     },
@@ -99,7 +96,7 @@
       "authors": "Y. Yu<sup>*</sup>, <strong>X. Wu</strong><sup>*</sup>, X. Hu, et al.",
       "venue": "arXiv:2512.04519, 2025.",
       "role": "",
-      "summary": "",
+      "summary": "Local attention and recurrent state-space memory retain recent detail and long-range context for autoregressive video generation.",
       "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/videossm/",
       "group": 0
     },
@@ -108,7 +105,7 @@
       "authors": "Y. Yu<sup>*</sup>, <strong>X. Wu</strong><sup>*</sup>, X. Lyu, Z. Wang, and X. Qi.",
       "venue": "Under review",
       "role": "Project lead",
-      "summary": "",
+      "summary": "Uncertainty-aware Gaussian splatting reconstructs dynamic scenes from event-camera observations.",
       "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/evsplat/",
       "group": 0
     },
@@ -117,7 +114,7 @@
       "authors": "T. Wan<sup>*</sup>, <strong>X. Wu</strong><sup>*</sup>, Y. Yu, et al.",
       "venue": "Under review",
       "role": "Project lead",
-      "summary": "",
+      "summary": "Propagation reuses observed content, event-guided completion recovers missing support, and memory retains inferred content.",
       "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/lifr-v2/",
       "group": 0
     },
@@ -126,7 +123,7 @@
       "authors": "<strong>X. Wu</strong>, W. He, M. Yao, et al.",
       "venue": "<strong>IEEE TCDS</strong>, 16(6):2008–2018, 2024.",
       "role": "",
-      "summary": "",
+      "summary": "A deep spiking neural network predicts scene depth from event-camera observations.",
       "project_url": null,
       "group": 0
     },
@@ -136,7 +133,7 @@
       "venue": "<strong>NeurIPS 2026</strong>.",
       "role": "",
       "summary": "",
-      "project_url": "https://sky-lzy.github.io/UGG-website/",
+      "project_url": null,
       "group": 1
     },
     {

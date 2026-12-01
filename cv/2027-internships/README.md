@@ -4,11 +4,18 @@
 
 初始版本于 2026-10-10 逐份校验后导入。本次按作者反馈更新了贡献标签、TCDS 条目排版和研究兴趣；以下文件是修订版，不再与最初交付的附件逐字节一致。
 
-**修订约定：** 第一署名显示 `First author`，但保留共同一作的 `*` 与 equal-contribution 说明；非第一署名的共同一作仍显示 `Co-first author`。TCDS 的标题、作者、期刊与贡献分三行。研究兴趣先介绍已有工作，最后一句将 self-improving agents / agent–world model co-evolution 明确作为新兴趣。
+**修订约定（2026-11-30 更新）：**
 
-## Research Interests — 2026-10-12
+- 符号：`*` = equal contribution，`†` = co-senior author，`‡` = project lead（RoboProbe、EVSplat、LiFR v2）。角色只用上标表示，不再在条目末尾写文字标签。
+- 论文状态统一写作 `Under review, Venue Year.`；已录用写作 `**Venue Year**.`。有 arXiv 的在审论文附 arXiv 编号。
+- Lead-Author 每条都有一行（代表作 2–3 行）介绍，venue 右对齐。介绍沿用网站 TL;DR（S4NDBOX、RoboProbe 另加论文中的结果数字）；S4NDBOX 的 +7.9 pp 排序结果 CI 跨零、论文标注为 exploratory，不写入 CV。
+- 奖项只在 Education 中出现一次，不再单列 Selected Awards；Travel Awards 不写。
+- EAG3R 为共同一作（`X. Wu*, Y. Yu*`，见 arXiv:2512.00771 首页脚注）。
+- UGG（NeurIPS 2026）已加入 Co-Authored Work。
 
-主 CV 与全部 13 份岗位版统一采用作者确认的研究主线：**spatial intelligence for physical agents**。先讲支持陌生环境中可靠行动的世界理解，再讲从获取、保留空间证据到预测未来与执行前检查的研究基础；**agent–world model co-evolution** 明确作为未来兴趣。各版本的论文顺序、署名、项目说明和岗位对应关系保持不变。
+## Research Interests
+
+Research Interests：physical intelligence；coding agent vs. robot（行动前需可靠、可检查的预测）；event-based perception under extreme motion/lighting (EAG3R, LiFR) → spatial reasoning (GaMe) → memory (VideoSSM) → verifiable 4D world–action models (S4NDBOX)；展望为 self-improving robotic cognitive system（以不同频率调用 vision foundation models，跨任务优化调用代码，降低新任务探索成本与 agent-in-the-loop）。只有第一句按岗位定制。Research Interests 与 Technical Skills · Methods 按岗位定制，其余部分（Education、Publications）在 14 个版本中保持一致。修改共享部分时需同时更新根目录 `cv.tex` 与本目录全部 13 份文件，并重新确认均为单页。
 
 ## 选择对应版本
 
