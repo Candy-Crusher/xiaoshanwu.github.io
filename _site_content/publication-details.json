@@ -32,7 +32,7 @@
     "pub-world-action-model": {
       "source_title": "Verifiable 4D World–Action Model for Robust Robot Control (S4NDBOX)",
       "venue": null, "year": null, "status": "under_review",
-      "tldr": "Explicit 4D futures connect visual prediction with robot control and support pre-execution geometric consistency checks.",
+      "tldr": "Making robot control robust to distribution shifts by jointly predicting RGB, depth, motion fields, and actions, so the 4D future ties visual evolution to 3D robot motion and makes world–action agreement measurable before execution. Trained only on clean scenes, it beats RGB-only by 13.3 pp on domain-randomized RoboTwin and by 40+ task-score points in zero-shot sim-to-real.",
       "sources": ["User-provided OpenReview author list for 8afp5PuOg2 in this website-editing conversation, 2026-10-15", "https://openreview.net/forum?id=8afp5PuOg2"],
       "note": "All 14 full names and their order are confirmed by the author's supplied OpenReview record. The existing equal-contribution asterisks on Xiaoshan Wu and Ruojin Cai are retained. CV/PDF files and the anonymous project page are unchanged.",
       "byline": "Xiaoshan Wu* | Ruojin Cai* | Yiming Bao | Zihan Su | Anne Wu | Feiyang Wu | Zhiyi Li | Zhenting Qi | Haonan Chen | Weirui Ye | Jing Zhang | Kaichen Zhou | Mengyu Wang | Yilun Du",

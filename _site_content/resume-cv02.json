@@ -1,6 +1,6 @@
 {
   "source": "cv/2027-internships/02_Xiaoshan_Wu_NVIDIA_Robotics_JR2025647.tex",
-  "source_git_blob": "4f66fc35cc1c3d97b48910bc6c34b46e8155a063",
+  "source_git_blob": "50e7fac8a7df71b62b229c9b08ce4b07eb52bba2",
   "graduation": "Aug. 2027",
   "interests": [
     "I work toward <strong>physical intelligence</strong>: agents that reuse prior knowledge to act reliably in unfamiliar environments. A coding agent can run tests and revise, but a robot must often judge an action <em>before</em> taking it, which requires world models whose predictions are both reliable and checkable. My work builds this stack, from event-based perception under extreme motion and lighting (EAG3R, LiFR), spatial reasoning (GaMe), and memory (VideoSSM) up to <strong>verifiable 4D world–action models</strong> (S4NDBOX) that predict geometry and motion explicitly, so imagined outcomes can be checked against candidate actions. Looking ahead, I aim to build a <strong>self-improving robotic cognitive system</strong> that calls vision foundation models at different frequencies and refines this orchestration code across tasks, so each new task costs less to explore and needs less agent reasoning in the loop."
@@ -51,7 +51,7 @@
       "authors": "<strong>X. Wu</strong><sup>*</sup>, R. Cai<sup>*</sup>, Y. Bao, Z. Su, A. Wu, …, M. Wang, and Y. Du.",
       "venue": "Under review",
       "role": "",
-      "summary": "Imagines the future in 4D (RGB, depth, and motion) rather than RGB alone, so robot actions are grounded in explicit geometry and can be checked against the predicted future before execution. Trained only on clean scenes, it beats RGB-only by 13.3 pp on RoboTwin&#x27;s domain-randomized setting and by over 40 task-score points in zero-shot sim-to-real on a Franka arm.",
+      "summary": "Making robot control robust to distribution shifts by jointly predicting RGB, depth, motion fields, and actions, so the 4D future ties visual evolution to 3D robot motion and makes world–action agreement measurable before execution. Trained only on clean scenes, it beats RGB-only by 13.3 pp on domain-randomized RoboTwin and by 40+ task-score points in zero-shot sim-to-real.",
       "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/sandbox/",
       "group": 0
     },
