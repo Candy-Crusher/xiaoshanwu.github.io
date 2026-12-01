@@ -1,6 +1,6 @@
 {
   "source": "cv/2027-internships/02_Xiaoshan_Wu_NVIDIA_Robotics_JR2025647.tex",
-  "source_git_blob": "324bb34f48daffdbf6b3fa580a3aa13b6e3419c3",
+  "source_git_blob": "c6319be22ba9a974b75bdefa330c7762cc0c1737",
   "graduation": "Aug. 2027",
   "interests": [
     "I am interested in <strong>world models for generalizable robotic planning</strong>: how predictions of the physical world can support reliable action in unfamiliar environments.",
@@ -50,19 +50,19 @@
   ],
   "papers": [
     {
-      "title": "Verifiable 4D World–Action Model for Robust Robot Control",
-      "authors": "<strong>X. Wu<sup>*</sup></strong>, R. Cai<sup>*</sup>, Y. Bao, Z. Su, A. Wu, F. Wu, Z. Li, Z. Qi, H. Chen, W. Ye, J. Zhang, K. Zhou, M. Wang, and Y. Du.",
+      "title": "Verifiable 4D World–Action Model for Robust Robot Control (S4NDBOX)",
+      "authors": "<strong>X. Wu</strong><sup>*</sup>, R. Cai<sup>*</sup>, Y. Bao, Z. Su, A. Wu, F. Wu, Z. Li, Z. Qi, H. Chen, W. Ye, J. Zhang, K. Zhou, M. Wang, and Y. Du.",
       "venue": "Under review",
-      "role": "First author",
-      "summary": "<span>S4NDBOX bridges visual imagination and robot control through explicit 4D futures, improving <strong>physical plausibility</strong> (+11.2% relative spatiotemporal IoU vs. RGB-only) and enabling <strong>pre-execution geometric verification</strong> (observed +7.9 pp success within three attempts vs. random ordering).</span> <strong>OOD generalization</strong> over RGB-only: <strong>+13.3 pp</strong> success on RoboTwin Hard (clean-only training); <strong>+40.0</strong> task-score points on single-view <strong>zero-shot sim-to-real</strong> settings.",
+      "role": "",
+      "summary": "<span>Predicts explicit 4D futures to link visual imagination with robot control and enable pre-execution geometric verification. vs. RGB-only: +11.2% (rel.) spatiotemporal IoU; +13.3 pp success on RoboTwin Hard (clean-only training); +40.0 task score in single-view zero-shot sim-to-real. Verification-based ranking: +7.9 pp success@3 over random ordering.</span>",
       "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/sandbox/",
       "group": 0
     },
     {
       "title": "RoboProbe: Benchmarking Physical Plausibility of Robot World Models",
-      "authors": "Z. Yang<sup>*</sup>, J. Ni<sup>*</sup>, Y. Guo, <strong>X. Wu<sup>†</sup></strong>, and M. Wang<sup>†</sup>.",
+      "authors": "Z. Yang<sup>*</sup>, J. Ni<sup>*</sup>, Y. Guo, <strong>X. Wu</strong><sup>†</sup>, and M. Wang<sup>†</sup>.",
       "venue": "Under review",
-      "role": "Project lead",
+      "role": "Co-senior author; project lead",
       "summary": "",
       "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/roboprobe/",
       "group": 0
@@ -71,52 +71,52 @@
       "title": "GaMe: Geometry as Memory for Multi-View Spatial Reasoning",
       "authors": "<strong>X. Wu</strong>, X. Lyu, Y. Yu, M. Liu, S. Shi, Z. Wang, and X. Qi.",
       "venue": "Under review",
-      "role": "First author",
-      "summary": "<span>Geometric working memory aggregates multi-view evidence for spatial question answering.</span>",
+      "role": "",
+      "summary": "",
       "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/game/",
       "group": 0
     },
     {
       "title": "EAG3R: Event-Augmented 3D Geometry Estimation for Dynamic and Extreme-Lighting Scenes",
       "authors": "<strong>X. Wu</strong>, Y. Yu, X. Lyu, et al.",
-      "venue": "<strong>NeurIPS 2025</strong> <span class=\"highlight\"><strong>· Spotlight</strong></span>.",
-      "role": "First author",
+      "venue": "<strong>NeurIPS 2025</strong> (<span class=\"highlight\"><strong>Spotlight</strong></span>).",
+      "role": "",
       "summary": "",
       "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/eag3r/",
-      "group": 0
-    },
-    {
-      "title": "VideoSSM: Autoregressive Long Video Generation with Hybrid State-Space Memory",
-      "authors": "Y. Yu<sup>*</sup>, <strong>X. Wu<sup>*</sup></strong>, X. Hu, et al.",
-      "venue": "arXiv:2512.04519, 2025.",
-      "role": "Co-first author",
-      "summary": "",
-      "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/videossm/",
       "group": 0
     },
     {
       "title": "LiFR-Seg: Anytime High-Frame-Rate Segmentation via Event-Guided Propagation",
       "authors": "<strong>X. Wu</strong>, X. Lyu, Y. Yu, B. Wang, Z. Wang, and X. Qi.",
       "venue": "<strong>ICLR 2026</strong>.",
-      "role": "First author",
+      "role": "",
       "summary": "",
       "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/lifr-seg/",
       "group": 0
     },
     {
+      "title": "VideoSSM: Autoregressive Long Video Generation with Hybrid State-Space Memory",
+      "authors": "Y. Yu<sup>*</sup>, <strong>X. Wu</strong><sup>*</sup>, X. Hu, et al.",
+      "venue": "arXiv:2512.04519, 2025.",
+      "role": "",
+      "summary": "",
+      "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/videossm/",
+      "group": 0
+    },
+    {
       "title": "EVSplat: Uncertainty-Aware Gaussian Splatting for Dynamic Scenes with Event Camera",
-      "authors": "Y. Yu<sup>*</sup>, <strong>X. Wu<sup>*†</sup></strong>, X. Lyu, Z. Wang, and X. Qi.",
+      "authors": "Y. Yu<sup>*</sup>, <strong>X. Wu</strong><sup>*</sup>, X. Lyu, Z. Wang, and X. Qi.",
       "venue": "Under review",
-      "role": "Co-first author; project lead",
+      "role": "Project lead",
       "summary": "",
       "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/evsplat/",
       "group": 0
     },
     {
       "title": "LiFR v2: Completion-Augmented Event Propagation for High-Rate Dense Prediction",
-      "authors": "T. Wan<sup>*</sup>, <strong>X. Wu<sup>*†</sup></strong>, Y. Yu, et al.",
+      "authors": "T. Wan<sup>*</sup>, <strong>X. Wu</strong><sup>*</sup>, Y. Yu, et al.",
       "venue": "Under review",
-      "role": "Co-first author; project lead",
+      "role": "Project lead",
       "summary": "",
       "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/lifr-v2/",
       "group": 0
@@ -125,7 +125,7 @@
       "title": "Event-Based Depth Prediction With Deep Spiking Neural Network",
       "authors": "<strong>X. Wu</strong>, W. He, M. Yao, et al.",
       "venue": "<strong>IEEE TCDS</strong>, 16(6):2008–2018, 2024.",
-      "role": "First author",
+      "role": "",
       "summary": "",
       "project_url": null,
       "group": 0
@@ -208,8 +208,8 @@
     "pub-roboprobe",
     "pub-game",
     "pub-eag3r",
-    "pub-videossm",
     "pub-lifr-seg",
+    "pub-videossm",
     "pub-evsplat",
     "pub-lifr-v2",
     "pub-spiking-depth",
