@@ -45,6 +45,9 @@ def check_document(doc):
         if 'Project' in labels:assert labels[0]=='Project'
         if 'Paper' in labels:assert labels.index('Paper')==(1 if 'Project' in labels else 0)
         assert not e.select('[data-full-name-pending]'),key
+    roboprobe = record.select_one('#pub-roboprobe')
+    assert roboprobe.select_one('.research-media img') and roboprobe.select_one('.pub-tldr')
+    assert [a['marks'] for a in data['papers']['pub-roboprobe']['authors']] == ['*', '*', '', '†', '†']
     # The author's supplied OpenReview record resolves the last nine initials.
     sandbox=data['papers']['pub-world-action-model']
     assert [a['name'] for a in sandbox['authors']]==SANDBOX_AUTHORS
@@ -94,7 +97,7 @@ def main():
                     d=image.evaluate('(i)=>({w:i.clientWidth,h:i.clientHeight,nw:i.naturalWidth,nh:i.naturalHeight})')
                     assert abs(d['h']-d['w']*d['nh']/d['nw'])<2
                 page.locator('#publications').screenshot(path=str(out/f'publications-{width}.png'))
-                for key in ['world-action-model','lifr-seg','eag3r','ugg','neural-field-memory']:
+                for key in ['world-action-model','roboprobe','lifr-seg','eag3r','ugg','neural-field-memory']:
                     page.locator('#pub-'+key).screenshot(path=str(out/f'{key}-{width}.png'),style='.site-topbar{visibility:hidden!important}')
                 assert page.evaluate('document.documentElement.scrollWidth-innerWidth')<=1
                 if width==1440:

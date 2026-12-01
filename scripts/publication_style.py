@@ -114,9 +114,6 @@ def apply_publication_style(doc, cfg):
     entries = record.select('.publication-entry')
     assert [e['id'] for e in entries] == list(data['papers']), 'Publication membership/order changed'
     record['data-publication-style'] = VERSION
-    note = record.select_one('.section-note')
-    if note:
-        note.string = '* Equal contribution · † Project lead.'
     for entry in entries:
         key = entry['id']; details = data['papers'][key]; view = cfg['papers'][key]
         assert entry.select_one('.pub-title').get_text(' ', strip=True) == details['source_title'], key

@@ -56,9 +56,9 @@
     "pub-roboprobe": {
       "source_title": "RoboProbe: Benchmarking Physical Plausibility of Robot World Models",
       "venue": null, "year": null, "status": "under_review",
-      "tldr": "RoboProbe checks robot videos for five types of physical violation and evaluates its judgments against human labels on RP-Bench.",
+      "tldr": "RoboProbe combines tracking, 3D geometry, and visual reasoning to detect five kinds of physical violations in robot videos, achieving an AUROC above 0.85 for each on RP-Bench.",
       "sources": ["https://arxiv.org/abs/2611.32152"],
-      "byline": "Zhuoying Yang* | Jiachen Ni* | Yichen Guo | Xiaoshan Wu† | Mengyu Wang"
+      "byline": "Zhuoying Yang* | Jiachen Ni* | Yichen Guo | Xiaoshan Wu† | Mengyu Wang†"
     },
     "pub-game": {
       "source_title": "GaMe: Geometry as Memory for Multi-View Spatial Reasoning",

@@ -154,7 +154,14 @@
           "home": true,
           "figure": false
         }
-      ]
+      ],
+      "media": {
+        "src": "projects/roboprobe/assets/teaser.webp",
+        "width": 2400,
+        "height": 1237,
+        "alt": "RP-Bench robot tasks, RoboProbe scores versus human ratings, and examples of five physical violations.",
+        "caption": "RP-Bench and RoboProbe · Figure 1"
+      }
     },
     "pub-game": {
       "resources": [

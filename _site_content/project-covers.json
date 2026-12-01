@@ -2,6 +2,12 @@
   "version": 1,
   "display": "complete image, original aspect ratio, no crop",
   "covers": {
+    "pub-roboprobe": {
+      "src": "projects/roboprobe/assets/teaser.webp",
+      "width": 2400,
+      "height": 1237,
+      "sha256": "b3afe2f00372e2eefc58128184d995e2ebae53a2b53ebf46a2327beb85cabaa3"
+    },
     "pub-game": {
       "src": "projects/game/assets/teaser.webp",
       "width": 1440,

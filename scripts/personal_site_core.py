@@ -40,9 +40,9 @@ def inline(s, graduation=''):
         m = re.match(r'\\([A-Za-z]+|.)', s[i:])
         if not m: raise ValueError('Incomplete TeX command')
         cmd = m[1]; i += len(m[0])
-        if cmd in ('textbf', 'textit', 'underline', 'pubnote'):
+        if cmd in ('textbf', 'textit', 'underline', 'pubnote', 'textsuperscript'):
             arg, i = group(s, i); value = inline(arg, graduation)
-            tag = {'textbf':'strong', 'textit':'em', 'underline':'span', 'pubnote':'span'}[cmd]
+            tag = {'textbf':'strong', 'textit':'em', 'underline':'span', 'pubnote':'span', 'textsuperscript':'sup'}[cmd]
             out.append(f'<{tag}>{value}</{tag}>')
         elif cmd == 'textcolor':
             color, i = group(s, i); arg, i = group(s, i); value = inline(arg, graduation)
@@ -112,7 +112,8 @@ def parse_cv():
                 venue, _, role = status.partition(r'\quad')
                 note = ''
             authors=inline(author)
-            authors=re.sub(r'([*†]+)',r'<sup>\1</sup>',authors)
+            # Older CV entries use bare contribution marks. Keep explicit superscripts flat.
+            authors = re.sub(r'<sup>([*†]+)</sup>|([*†]+)', lambda m: f'<sup>{m[1] or m[2]}</sup>', authors)
             papers.append(dict(title=plain(inline(title)).rstrip('.'),authors=authors,venue=inline(venue),role=plain(inline(role)),summary=inline(note),project_url=link_match[1] if link_match else None,group=bi))
     if len(papers)!=16 or sum(p['group']==0 for p in papers)!=9: raise ValueError('Review the paper counts')
     for paper in papers:
@@ -299,7 +300,7 @@ def research_page(cfg, papers, cv, embedded=False):
     for group_idx, heading, anchor in [(0,'First-Author, Co-First-Author, and Project-Led Work','first-author-work'),(1,'Collaborative Work','collaborative-work')]:
         content += f'<section class="publication-group" aria-labelledby="{anchor}"><h3 class="publication-group-title" id="{anchor}">{heading}</h3>'
         if group_idx == 0:
-            content += '<p class="section-note">* Equal contribution · † Project lead. Publication and review status are indicated for each work.</p>'
+            content += '<p class="section-note">* Equal contribution · † Co-senior authors on RoboProbe, project lead on EVSplat and LiFR v2.</p>'
         list_class = 'lead-papers' if group_idx == 0 else 'collaborative-papers'
         start = 1 if group_idx == 0 else 1 + sum(p['group'] == 0 for p in papers.values())
         content += f'<ol class="publication-list {list_class}" start="{start}">'
