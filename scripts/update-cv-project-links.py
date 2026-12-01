@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://candy-crusher.github.io/xiaoshanwu.github.io/'
 PROJECTS = {
-    'sandbox': 'Verifiable 4D World--Action Model for Robust Robot Control.',
+    'sandbox': 'Verifiable 4D World--Action Model for Robust Robot Control (S4NDBOX).',
     'roboprobe': 'RoboProbe: Benchmarking Physical Plausibility of Robot World Models.',
     'game': 'GaMe: Geometry as Memory for Multi-View Spatial Reasoning.',
     'videossm': 'VideoSSM: Autoregressive Long Video Generation with Hybrid State-Space Memory.',

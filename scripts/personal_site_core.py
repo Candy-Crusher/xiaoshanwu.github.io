@@ -105,7 +105,9 @@ def parse_cv():
             lines=[l.strip() for l in rest.splitlines() if l.strip()]
             if lines[0].endswith(r'\par'):
                 author=lines[0].removesuffix(r'\par')
-                venue, role=lines[1].split(r'\hfill',1)
+                parts = re.split(r'\\hfill|\\quad\\textperiodcentered\\ ', lines[1], maxsplit=1)
+                venue = parts[0]
+                role = parts[1] if len(parts) == 2 else ''
                 note=' '.join(lines[2:])
             else:
                 author, status = lines[0].split(r'\hfill', 1)
@@ -295,12 +297,12 @@ def research_page(cfg, papers, cv, embedded=False):
     content += '</div></section>'
     # Publications are a separate reading level, not a second project catalog.
     content += '<section class="publications-record" id="publications" aria-labelledby="publications-title"><header class="research-heading"><h2 id="publications-title">Publications</h2></header>'
-    content += '<nav class="section-links" aria-label="Publication sections">'+link('#first-author-work','First-author, co-first-author, and project-led work')+link('#collaborative-work','Collaborative work')+'</nav>'
+    content += '<nav class="section-links" aria-label="Publication sections">'+link('#first-author-work','Lead-Author Work')+link('#collaborative-work','Co-Authored Work')+'</nav>'
     content += '<span class="anchor-alias" id="projects"></span><span class="anchor-alias" id="selected-research"></span>'
-    for group_idx, heading, anchor in [(0,'First-Author, Co-First-Author, and Project-Led Work','first-author-work'),(1,'Collaborative Work','collaborative-work')]:
+    for group_idx, heading, anchor in [(0,'Lead-Author Work','first-author-work'),(1,'Co-Authored Work','collaborative-work')]:
         content += f'<section class="publication-group" aria-labelledby="{anchor}"><h3 class="publication-group-title" id="{anchor}">{heading}</h3>'
         if group_idx == 0:
-            content += '<p class="section-note">* Equal contribution · † Co-senior authors on RoboProbe, project lead on EVSplat and LiFR v2.</p>'
+            content += '<p class="section-note">* Equal contribution · † Co-senior author</p>'
         list_class = 'lead-papers' if group_idx == 0 else 'collaborative-papers'
         start = 1 if group_idx == 0 else 1 + sum(p['group'] == 0 for p in papers.values())
         content += f'<ol class="publication-list {list_class}" start="{start}">'

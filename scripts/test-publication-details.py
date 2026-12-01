@@ -39,6 +39,8 @@ def check_document(doc):
         assert e.select_one('.pub-tldr').get_text()=='TL;DR: '+r['tldr'],key
         assert e.select_one('.pub-tldr').find_next_sibling().get('class')==['research-links']
         expected=BeautifulSoup(venue_markup(r),'html.parser').get_text()
+        if e.get('data-author-role'):
+            expected += ' · ' + e['data-author-role']
         assert compact(e.select_one('.research-meta').get_text())==compact(expected),key
         labels=[a.get_text() for a in e.select('.research-links a')]
         assert len(labels)==len(set(labels)) and labels

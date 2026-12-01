@@ -127,6 +127,8 @@ def apply_publication_style(doc, cfg):
             entry['data-author-role'] = old_role.get_text(' ', strip=True)
         meta.clear()
         meta.append(BeautifulSoup('<span>' + venue_markup(details) + '</span>', 'html.parser'))
+        if old_role:
+            meta.append(' · ' + entry['data-author-role'])
         for old in entry.select('.research-summary, .research-evidence'):
             old.decompose()
         tldr = doc.new_tag('p', attrs={'class': ['research-summary', 'pub-tldr']})

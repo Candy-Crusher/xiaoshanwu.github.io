@@ -30,7 +30,7 @@
   },
   "papers": {
     "pub-world-action-model": {
-      "source_title": "Verifiable 4D World–Action Model for Robust Robot Control",
+      "source_title": "Verifiable 4D World–Action Model for Robust Robot Control (S4NDBOX)",
       "venue": null, "year": null, "status": "under_review",
       "tldr": "Explicit 4D futures connect visual prediction with robot control and support pre-execution geometric consistency checks.",
       "sources": ["User-provided OpenReview author list for 8afp5PuOg2 in this website-editing conversation, 2026-10-15", "https://openreview.net/forum?id=8afp5PuOg2"],
@@ -74,13 +74,6 @@
       "sources": ["https://arxiv.org/abs/2512.00771", "projects/eag3r/index.html"],
       "byline": "Xiaoshan Wu* | Yifei Yu* | Xiaoyang Lyu | Yi-Hua Huang | Bo Wang | Baoheng Zhang | Zhongrui Wang | Xiaojuan Qi"
     },
-    "pub-videossm": {
-      "source_title": "VideoSSM: Autoregressive Long Video Generation with Hybrid State-Space Memory",
-      "venue": "arXiv", "year": 2025, "status": "preprint",
-      "tldr": "Local attention and recurrent state-space memory retain recent detail and long-range context for autoregressive video generation.",
-      "sources": ["https://arxiv.org/abs/2512.04519"],
-      "byline": "Yifei Yu* | Xiaoshan Wu* | Xinting Hu | Tao Hu | Yangtian Sun | Xiaoyang Lyu | Bo Wang | Lin Ma | Yuewen Ma | Zhongrui Wang | Xiaojuan Qi"
-    },
     "pub-lifr-seg": {
       "source_title": "LiFR-Seg: Anytime High-Frame-Rate Segmentation via Event-Guided Propagation",
       "venue": "ICLR", "year": 2026, "status": "published",
@@ -88,19 +81,26 @@
       "sources": ["https://arxiv.org/abs/2603.21115"],
       "byline": "Xiaoshan Wu | Xiaoyang Lyu | Yifei Yu | Bo Wang | Zhongrui Wang | Xiaojuan Qi"
     },
+    "pub-videossm": {
+      "source_title": "VideoSSM: Autoregressive Long Video Generation with Hybrid State-Space Memory",
+      "venue": "arXiv", "year": 2025, "status": "preprint",
+      "tldr": "Local attention and recurrent state-space memory retain recent detail and long-range context for autoregressive video generation.",
+      "sources": ["https://arxiv.org/abs/2512.04519"],
+      "byline": "Yifei Yu* | Xiaoshan Wu* | Xinting Hu | Tao Hu | Yangtian Sun | Xiaoyang Lyu | Bo Wang | Lin Ma | Yuewen Ma | Zhongrui Wang | Xiaojuan Qi"
+    },
     "pub-evsplat": {
       "source_title": "EVSplat: Uncertainty-Aware Gaussian Splatting for Dynamic Scenes with Event Camera",
       "venue": null, "year": null, "status": "under_review",
       "tldr": "Uncertainty-aware Gaussian splatting reconstructs dynamic scenes from event-camera observations.",
       "sources": ["projects/evsplat/index.html"],
-      "byline": "Yifei Yu* | Xiaoshan Wu*† | Xiaoyang Lyu | Zhongrui Wang | Xiaojuan Qi"
+      "byline": "Yifei Yu* | Xiaoshan Wu* | Xiaoyang Lyu | Zhongrui Wang | Xiaojuan Qi"
     },
     "pub-lifr-v2": {
       "source_title": "LiFR v2: Completion-Augmented Event Propagation for High-Rate Dense Prediction",
       "venue": null, "year": null, "status": "under_review",
       "tldr": "Propagation reuses observed content, event-guided completion recovers missing source support, and memory retains inferred content for later queries.",
       "sources": ["https://arxiv.org/abs/2609.25803"],
-      "byline": "Tao Wan* | Xiaoshan Wu*† | Yifei Yu | Bo Wang | Xiaoyang Lyu | Muxin Liu | Aoxuan Pan | Zhongrui Wang | Xiaojuan Qi"
+      "byline": "Tao Wan* | Xiaoshan Wu* | Yifei Yu | Bo Wang | Xiaoyang Lyu | Muxin Liu | Aoxuan Pan | Zhongrui Wang | Xiaojuan Qi"
     },
     "pub-spiking-depth": {
       "source_title": "Event-Based Depth Prediction With Deep Spiking Neural Network",
