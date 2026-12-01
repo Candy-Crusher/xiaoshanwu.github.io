@@ -1,6 +1,6 @@
 {
   "source": "cv/2027-internships/02_Xiaoshan_Wu_NVIDIA_Robotics_JR2025647.tex",
-  "source_git_blob": "16636205734a7fd10d33f74c18c522b4f6be33be",
+  "source_git_blob": "324bb34f48daffdbf6b3fa580a3aa13b6e3419c3",
   "graduation": "Aug. 2027",
   "interests": [
     "I am interested in <strong>world models for generalizable robotic planning</strong>: how predictions of the physical world can support reliable action in unfamiliar environments.",
@@ -60,7 +60,7 @@
     },
     {
       "title": "RoboProbe: Benchmarking Physical Plausibility of Robot World Models",
-      "authors": "Z. Yang<sup>*</sup>, J. Ni<sup>*</sup>, Y. Guo, <strong>X. Wu<sup>†</sup></strong>, and M. Wang.",
+      "authors": "Z. Yang<sup>*</sup>, J. Ni<sup>*</sup>, Y. Guo, <strong>X. Wu<sup>†</sup></strong>, and M. Wang<sup>†</sup>.",
       "venue": "Under review",
       "role": "Project lead",
       "summary": "",
