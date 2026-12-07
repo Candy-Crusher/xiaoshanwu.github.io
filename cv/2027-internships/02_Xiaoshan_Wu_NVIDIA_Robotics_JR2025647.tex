@@ -2,7 +2,8 @@
 % Job source: https://jobs.nvidia.com/careers/job/893397725897
 % Source CV: Candy-Crusher/xiaoshanwu.github.io, master/cv.tex
 % Source Git blob: dda38528d1d6e456b6d68db1cf4d3c1c2d9e6bf5; retrieved 2026-10-10.
-% Revised 2026-10-10: author-role labels, TCDS layout, and research-interest framing.
+% Revised 2026-12-07: STAX publication and research-interest framing.
+% STAX: second author confirmed; no equal-contribution marks.
 % Standalone file; pdfLaTeX, no project files or bibliography required.
 % Publication status and author order follow the source CV.
 % S4NDBOX: supplied manuscript, abstract and Sections 3--4; project summaries: current homepage.
@@ -10,9 +11,10 @@
 % Before submitting, confirm internship dates, current student eligibility and authorization.
 \documentclass[a4paper]{article}
 
-\usepackage[a4paper,top=0.36in,bottom=0.36in,left=0.5in,right=0.5in]{geometry}
+\usepackage[a4paper,top=0.22in,bottom=0.25in,left=0.5in,right=0.5in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage{lmodern}
 \usepackage{etoolbox}
 \input{glyphtounicode}
 \pdfgentounicode=1
@@ -81,7 +83,7 @@
   \href{https://scholar.google.com/citations?user=9nsSKpsAAAAJ\&hl=en}{\underline{Google Scholar}}}
 \ifdefempty{\InternshipAvailability}{}{\par\vspace{1pt}{\fontsize{9}{9.65}\selectfont\textbf{Internship availability:} \InternshipAvailability}}
 \end{center}
-\vspace{-6pt}
+\vspace{-10pt}
 
 % ==================== EDUCATION ====================
 \cvsection{Education}
@@ -117,7 +119,7 @@
 
 % ==================== RESEARCH INTERESTS ====================
 \cvsection{Research Interests}
-I work toward \textbf{physical intelligence}: agents that reuse prior knowledge to act reliably in unfamiliar environments. A coding agent can run tests and revise, but a robot must often judge an action \textit{before} taking it, which requires world models whose predictions are both reliable and checkable. My work builds this stack, from event-based perception under extreme motion and lighting (EAG3R, LiFR), spatial reasoning (GaMe), and memory (VideoSSM) up to \textbf{verifiable 4D world--action models} (S4NDBOX) that predict geometry and motion explicitly, so imagined outcomes can be checked against candidate actions. Looking ahead, I aim to build a \textbf{self-improving robotic cognitive system} that calls vision foundation models at different frequencies and refines this orchestration code across tasks, so each new task costs less to explore and needs less agent reasoning in the loop.
+My research aims to build \textbf{generalizable and efficient physical agents} through \textbf{self-evolving robotic cognitive systems} powered by vision foundation models. My work spans geometric perception (EAG3R, LiFR, LiFR v2), spatial reasoning (GaMe), video memory (VideoSSM), and \textbf{verifiable 4D world--action models} (S4NDBOX). With \textbf{STAX}, I study how agents turn task experience into reusable, hierarchical code abstractions that support continual learning and transfer to new tasks. Together, these directions connect reliable perception and prediction with the accumulation and reuse of robot skills.
 
 \cvsection{Publications \& Preprints}
 {\fontsize{9}{9.30}\selectfont
@@ -153,6 +155,9 @@ T. Wan\textsuperscript{*}, \textbf{X. Wu}\textsuperscript{*\textdaggerdbl}, Y. Y
 \end{enumerate}
 \pubgroup{Co-Authored Work}
 \begin{enumerate}[resume,leftmargin=1.6em,labelsep=0.38em,itemsep=0pt,topsep=1.3pt,parsep=0pt,partopsep=0pt]
+\item \textbf{Continual Robot Learning via Evolving Structured Code Abstractions.}~\href{https://openreview.net/forum?id=OBUrCtv5lh}{\textcolor{cvblue}{[Paper]}}\par
+Z. Li, \textbf{X. Wu}, F. Wu, H. Le, Z. Qi, R. Cai, H. Chen, W. Ye, and Y. Du. \hfill Under review, RSS 2027.
+\pubnote{STAX enables continual robot learning through an exploration--compilation loop that builds hierarchical, object-oriented code abstractions from experience. The evolving library retains prior skills and transfers to unseen tasks and real-world robots.}
 \item \textbf{UGG: Unified Generative Geometry Model.}\par
 A. Kiruga, Z. Li, R. Cai, H. Lillemark, \textbf{X. Wu}, A. Tewari, and Y. Du. \hfill \textbf{NeurIPS 2026}.
 \item \textbf{Efficient and Accurate Neural-Field Reconstruction Using Resistive Memory.}\par
@@ -178,3 +183,4 @@ C. Li, X. Chen, Z. Zhang, \textbf{X. Wu}, et al. \hfill \textbf{Nano Letters}, 2
 
 
 \end{document}
+

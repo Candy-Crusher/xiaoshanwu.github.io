@@ -130,7 +130,7 @@ def parse_cv():
             authors = re.sub(r'<sup>([*†]+)</sup>|([*†]+)', lambda m: f'<sup>{m[1] or m[2]}</sup>', authors)
             authors = authors.replace('<sup></sup>', '')
             papers.append(dict(title=plain(inline(title)).rstrip('.'),authors=authors,venue=inline(venue),role=plain(inline(role)),summary=inline(note),project_url=link_match[1] if link_match else None,group=bi))
-    if len(papers) not in (16, 17) or sum(p['group']==0 for p in papers)!=9: raise ValueError('Review the paper counts')
+    if len(papers) not in (16, 17, 18) or sum(p['group']==0 for p in papers)!=9: raise ValueError('Review the paper counts')
     for paper in papers:
         if 'X.Wu' not in plain(paper['authors']).replace(' ',''): raise ValueError('Author name missing')
     return dict(source=SOURCE,source_git_blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest(),
@@ -393,3 +393,4 @@ def main():
 
 if __name__=='__main__':
     main()
+

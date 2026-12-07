@@ -122,6 +122,15 @@
       "sources": ["https://kempnerinstitute.harvard.edu/people/our-people/anne-wu/", "https://annshin.github.io/", "https://openreview.net/profile?id=~Anne_Wu1"],
       "identity_basis": "Kempner's named Anne Wu biography directly links this personal website; user confirms the author and OpenReview ID."
     },
+    "Hang Le": {
+      "url": "https://openreview.net/profile?id=~Hang_Le2",
+      "kind": "openreview_profile",
+      "sources": [
+        "User-provided author byline for https://openreview.net/forum?id=OBUrCtv5lh",
+        "https://openreview.net/profile?id=~Hang_Le2"
+      ],
+      "identity_basis": "Exact OpenReview profile supplied in the STAX submission author list by Xiaoshan Wu on 2026-12-07. No personal website is inferred from the name."
+    },
     "Feiyang Wu": {
       "url": "https://openreview.net/profile?id=~Feiyang_Wu2",
       "kind": "openreview_profile",
@@ -168,3 +177,4 @@
     "unresolved_count": 0
   }
 }
+

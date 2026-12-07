@@ -35,8 +35,8 @@
       3
     ],
     "identity_source": "User-supplied Harvard-first biography; fourth-year status and HKPFS/HKUPS retained. Revised Ph.D. wording and replaced internal award anchors with verified official RGC/HKU programme links (2026-10-14). Other academic details match CV02.",
-    "interest_source": "Web-specific paraphrase of CV02 Research Interests, keeping the robotics/world-model goal, perceptual and predictive foundations, and future-only co-evolution agenda. The original TeX and PDF remain unchanged.",
-    "research_statement": "I am interested in <strong>world models for generalizable robotic planning</strong>: how robots can understand the physical world and use imagined futures to act in unfamiliar environments. My work makes geometry and motion explicit in these futures, connects them to robot actions, and develops the perception and memory needed to recover and retain useful evidence across observations. Looking ahead, I aim to explore <strong>agent–world model co-evolution</strong>, where interaction improves the world model, and the improved model supports better planning and policy learning."
+    "interest_source": "Research framing from the updated CV approved by the user on 2026-12-07; STAX connects continual code-library learning with the long-term vision of self-evolving robotic cognitive systems.",
+    "research_statement": "My research aims to build <strong>generalizable and efficient physical agents</strong> through <strong>self-evolving robotic cognitive systems</strong> powered by vision foundation models. My work spans geometric perception (EAG3R, LiFR, LiFR v2), spatial reasoning (GaMe), video memory (VideoSSM), and <strong>verifiable 4D world–action models</strong> (S4NDBOX). With <a href=\"#pub-stax\">STAX</a>, I study how agents turn task experience into reusable, hierarchical code abstractions that support continual learning and transfer to new tasks. Together, these directions connect reliable perception and prediction with the accumulation and reuse of robot skills."
   },
   "research": {
     "question": "What should a robot perceive, remember, and predict to act reliably in an unfamiliar environment?",
@@ -384,6 +384,19 @@
     "pub-floating-gate-memory": {
       "resources": [],
       "source_title": "Charge-Selective 2D Heterointerface-Driven Multifunctional Floating Gate Memory for In Situ Sensing-Memory-Computing"
+    },
+    "pub-stax": {
+      "source_title": "Continual Robot Learning via Evolving Structured Code Abstractions",
+      "resources": [
+        {
+          "label": "Paper",
+          "url": "https://openreview.net/forum?id=OBUrCtv5lh",
+          "home": true,
+          "figure": false
+        }
+      ],
+      "summary": "STAX enables continual robot learning through an exploration–compilation loop that builds hierarchical, object-oriented code abstractions from experience. The evolving library retains prior skills and transfers to unseen tasks and real-world robots.",
+      "evidence_source": "User-provided STAX manuscript, Abstract; TLDR rewritten from the abstract at the user's request, 2026-12-07."
     },
     "pub-ugg": {
       "source_title": "UGG: Unified Generative Geometry Model",

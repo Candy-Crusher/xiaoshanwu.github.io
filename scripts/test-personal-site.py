@@ -37,7 +37,7 @@ def static_checks():
     cv = builder.parse_cv()
     raw_cv = builder.core.parse_cv()
     visible_by_title = {p['title']: p for p in cv['papers']}
-    assert len(visible_by_title) == len(cv['papers']) == 17
+    assert len(visible_by_title) == len(cv['papers']) == 18
     ugg = 'UGG: Unified Generative Geometry Model'
     assert [p['title'] for p in cv['papers'] if p['title'] != ugg] == [p['title'] for p in raw_cv['papers'] if p['title'] != ugg]
     for original in raw_cv['papers']:
@@ -81,7 +81,8 @@ def static_checks():
     assert text(biography).startswith('I am a Visiting Scholar at Harvard University')
     assert norm(text(biography)) == norm(builder.plain(cfg['home']['identity']))
     assert norm(text(home.select_one('.research-lead'))) == norm(builder.plain(cfg['home']['research_statement']))
-    assert 'Looking ahead, I aim to explore' in text(home.select_one('.research-lead'))
+    assert 'generalizable and efficient physical agents' in text(home.select_one('.research-lead'))
+    assert home.select_one('.research-lead a[href="#pub-stax"]')
     assert len(home.select('.profile-copy > p')) == 2
     for label, url in builder.MENTOR_PROFILES.items():
         assert any(text(a) == label and a['href'] == url for a in biography.select('a'))
@@ -91,7 +92,7 @@ def static_checks():
     for name in ['index.html', 'research.html', 'publications.html']:
         doc = docs[name]
         items = doc.select('.publication-list > li')
-        assert len(items) == 17 and len(doc.select('.lead-papers > li')) == 9 and len(doc.select('.collaborative-papers > li')) == 8
+        assert len(items) == 18 and len(doc.select('.lead-papers > li')) == 9 and len(doc.select('.collaborative-papers > li')) == 9
         lead_entries = doc.select('.lead-papers > li')
         assert all(entry in lead_entries for entry in items if 'project lead' in entry.get('data-author-role', '').lower())
         assert doc.select_one('#pub-roboprobe .research-links a[href="https://candy-crusher.github.io/xiaoshanwu.github.io/projects/roboprobe/"]').get_text(strip=True) == 'Project'
@@ -123,7 +124,14 @@ def static_checks():
     assert next(e for e in events if e['id'] == 'neurips-2025')['paper_ids'] == ['pub-eag3r']
     for name in ['index.html', 'research.html', 'publications.html']:
         ugg = docs[name].select_one('.collaborative-papers > li#pub-ugg')
-        assert ugg and docs[name].select('.collaborative-papers > li')[0] == ugg
+        collaborative = docs[name].select('.collaborative-papers > li')
+        stax = docs[name].select_one('.collaborative-papers > li#pub-stax')
+        assert stax and collaborative[0] == stax
+        assert ugg and collaborative[1] == ugg
+        assert [text(author).rstrip('.') for author in stax.select('.pub-author')][:2] == ['Zhiyi Li', 'Xiaoshan Wu']
+        assert len(stax.select('.pub-author')) == 9 and not stax.select('.pub-author sup')
+        assert text(stax.select_one('.research-meta')) == 'Under review'
+        assert stax.select_one('.research-links a[href="https://openreview.net/forum?id=OBUrCtv5lh"]').get_text(strip=True) == 'Paper'
         assert norm(text(ugg.select_one('.pub-authors'))) == norm(builder.plain(authors_markup(load_details()['papers']['pub-ugg'], load_details()['profiles'])))
         assert norm(text(ugg.select_one('.research-meta'))) == norm('NeurIPS, 2026.')
         assert not ugg.select('.research-role, .pub-author-self sup')
@@ -134,7 +142,7 @@ def static_checks():
     assert next(e for e in events if e['id']=='harvard-arrival')['month'] == '2026-05'
     assert next(e for e in events if e['id']=='nature-acceptance')['month'] == '2026-05'
     assert not any('pub-videossm' in e['paper_ids'] for e in events)
-    assert len(home.select('.publication-list .research-meta > span:first-child')) == 17
+    assert len(home.select('.publication-list .research-meta > span:first-child')) == 18
     for node in home.select('.publication-list .research-meta > span:first-child'):
         if 'under review' in text(node).lower():
             assert text(node) == 'Under review'
@@ -189,7 +197,7 @@ def static_checks():
         assert len(story.select('p')) == 6
     assert 'Blade Runner 2049' in text(home.select_one('#about'))
     assert not home.select('details, .selected-entry')
-    return {'static': 'PASS', 'publication_metadata': '16 CV02 papers preserved plus UGG (NeurIPS 2026), collaborative work',
+    return {'static': 'PASS', 'publication_metadata': '18 publications, including STAX as second-author collaborative work and UGG (NeurIPS 2026)',
             'experience_order': ['Harvard', 'HKU', 'ZJU & UIUC'], 'repeatable_build': True,
             'internal_links': 'PASS', 'source_git_blob': cv['source_git_blob']}
 
@@ -282,7 +290,7 @@ def browser_checks(base):
         nojs = browser.new_context(java_script_enabled=False, reduced_motion='reduce', viewport={'width':390,'height':1000})
         p = nojs.new_page()
         p.goto(base+'index.html', wait_until='networkidle')
-        assert p.locator('.publication-list > li').count() == 17
+        assert p.locator('.publication-list > li').count() == 18
         for label, anchor in NAV:
             p.locator('.site-nav a').filter(has_text=label).click()
             assert p.url == base+'index.html#'+anchor
