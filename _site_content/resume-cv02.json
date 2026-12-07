@@ -1,9 +1,9 @@
 {
   "source": "cv/2027-internships/02_Xiaoshan_Wu_NVIDIA_Robotics_JR2025647.tex",
-  "source_git_blob": "50e7fac8a7df71b62b229c9b08ce4b07eb52bba2",
+  "source_git_blob": "5222f835a58d4aa176f8dfba9dcbc15bb01d5bec",
   "graduation": "Aug. 2027",
   "interests": [
-    "I work toward <strong>physical intelligence</strong>: agents that reuse prior knowledge to act reliably in unfamiliar environments. A coding agent can run tests and revise, but a robot must often judge an action <em>before</em> taking it, which requires world models whose predictions are both reliable and checkable. My work builds this stack, from event-based perception under extreme motion and lighting (EAG3R, LiFR), spatial reasoning (GaMe), and memory (VideoSSM) up to <strong>verifiable 4D world–action models</strong> (S4NDBOX) that predict geometry and motion explicitly, so imagined outcomes can be checked against candidate actions. Looking ahead, I aim to build a <strong>self-improving robotic cognitive system</strong> that calls vision foundation models at different frequencies and refines this orchestration code across tasks, so each new task costs less to explore and needs less agent reasoning in the loop."
+    "My research aims to build <strong>generalizable and efficient physical agents</strong> through <strong>self-evolving robotic cognitive systems</strong> powered by vision foundation models. My work spans geometric perception (EAG3R, LiFR, LiFR v2), spatial reasoning (GaMe), video memory (VideoSSM), and <strong>verifiable 4D world–action models</strong> (S4NDBOX). With <strong>STAX</strong>, I study how agents turn task experience into reusable, hierarchical code abstractions that support continual learning and transfer to new tasks. Together, these directions connect reliable perception and prediction with the accumulation and reuse of robot skills."
   ],
   "education": [
     {
@@ -128,6 +128,15 @@
       "group": 0
     },
     {
+      "title": "Continual Robot Learning via Evolving Structured Code Abstractions",
+      "authors": "Z. Li, <strong>X. Wu</strong>, F. Wu, H. Le, Z. Qi, R. Cai, H. Chen, W. Ye, and Y. Du.",
+      "venue": "Under review",
+      "role": "",
+      "summary": "STAX enables continual robot learning through an exploration–compilation loop that builds hierarchical, object-oriented code abstractions from experience. The evolving library retains prior skills and transfers to unseen tasks and real-world robots.",
+      "project_url": "https://openreview.net/forum?id=OBUrCtv5lh",
+      "group": 1
+    },
+    {
       "title": "UGG: Unified Generative Geometry Model",
       "authors": "A. Kiruga, Z. Li, R. Cai, H. Lillemark, <strong>X. Wu</strong>, A. Tewari, and Y. Du.",
       "venue": "<strong>NeurIPS 2026</strong>.",
@@ -210,6 +219,7 @@
     "pub-evsplat",
     "pub-lifr-v2",
     "pub-spiking-depth",
+    "pub-stax",
     "pub-ugg",
     "pub-neural-field-memory",
     "pub-optigeo",
