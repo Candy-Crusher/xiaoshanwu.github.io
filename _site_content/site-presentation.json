@@ -39,7 +39,7 @@
     "research_statement": "My research aims to build <strong>generalizable and efficient physical agents</strong> through <strong>self-evolving robotic cognitive systems</strong> powered by vision foundation models. My work spans geometric perception (EAG3R, LiFR, LiFR v2), spatial reasoning (GaMe), video memory (VideoSSM), and <strong>verifiable 4D world–action models</strong> (S4NDBOX). With <a href=\"#pub-stax\">STAX</a>, I study how agents turn task experience into reusable, hierarchical code abstractions that support continual learning and transfer to new tasks. Together, these directions connect reliable perception and prediction with the accumulation and reuse of robot skills."
   },
   "research": {
-    "question": "What should a robot perceive, remember, and predict to act reliably in an unfamiliar environment?",
+    "question": "How can physical agents perceive, remember, predict, and learn from experience to act reliably in unfamiliar environments?",
     "directions": [
       {
         "id": "world-models",
@@ -88,6 +88,18 @@
           }
         ],
         "source": "Current CV02 and existing EAG3R/LiFR project summaries. These works provide perceptual foundations; they are not all robot policies."
+      },
+      {
+        "id": "continual-learning",
+        "title": "Learning from experience",
+        "text": "I study how robots accumulate reusable skills from task experience. An exploration–compilation loop organizes solutions into a hierarchical, object-oriented code library that retains earlier capabilities and supports transfer to unseen tasks.",
+        "examples": [
+          {
+            "paper": "pub-stax",
+            "label": "STAX"
+          }
+        ],
+        "source": "User-provided STAX manuscript, Abstract and Introduction; research direction added at the user's request on 2026-12-07."
       }
     ],
     "presentation_reference": "https://yilundu.github.io/",

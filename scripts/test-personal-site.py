@@ -103,7 +103,7 @@ def static_checks():
             if paper['role']:
                 assert item.get('data-author-role') == paper['role']
         assert text(doc.select_one('.research-question')) == cfg['research']['question']
-        assert len(doc.select('.research-direction')) == 3
+        assert len(doc.select('.research-direction')) == 4
         for item, topic in zip(doc.select('.research-direction'), cfg['research']['directions']):
             assert item.find(id=topic['id']).get_text() == topic['title']
             assert text(item.select_one('div > p')) == topic['text']

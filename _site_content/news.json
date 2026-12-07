@@ -5,6 +5,15 @@
   "count_scope": "Confirmed accepted papers in CV02 plus user-confirmed publication-additions.json records. Counts are per conference edition. VideoSSM remains a preprint and is not counted as an acceptance.",
   "entries": [
     {
+      "id": "stax-research-update",
+      "month": "2026-12",
+      "kind": "research_update",
+      "paper_ids": ["pub-stax"],
+      "html": "Research update: <a href=\"#pub-stax\">STAX</a> turns robot experience into an evolving library of reusable code abstractions for continual learning. <em>Under review.</em>",
+      "month_basis": "Website research update on 2026-12-07, based on the user-provided manuscript and submission record; this is not a claimed publication or release date.",
+      "sources": ["User-provided STAX manuscript, Abstract", "User-provided OpenReview submission record", "https://openreview.net/forum?id=OBUrCtv5lh"]
+    },
+    {
       "id": "neurips-2026",
       "month": "2026-09",
       "kind": "conference_acceptance",
