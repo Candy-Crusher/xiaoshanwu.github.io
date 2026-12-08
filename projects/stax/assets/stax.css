@@ -1,0 +1,50 @@
+/* STAX-specific presentation. Shared project template remains unchanged. */
+.stax-eyebrow{font:500 11px/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin:0 0 18px}
+.ugg-page[data-project="stax"] .ugg-header h1{max-width:31ch}
+.ugg-page[data-project="stax"] .ugg-header .venue{color:var(--dim);font:400 15px/1.4 var(--body)}
+.stax-highlights{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:16px;max-width:950px;margin:35px auto 0;text-align:left}
+.stax-highlights>div{min-width:0;padding:21px 23px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.stax-highlights dt{font:500 11px/1.45 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.stax-highlights dd{font:600 34px/1.2 var(--display);letter-spacing:-.035em;margin:0;color:var(--text);font-variant-numeric:tabular-nums}
+.stax-highlights dd>span:not(.stax-arrow):not(.stax-unit){display:block;font:400 13px/1.5 var(--body);letter-spacing:0;color:var(--dim);margin-top:8px}
+.stax-highlights .stax-arrow{font-size:.68em;color:var(--dim);vertical-align:10%}
+.stax-highlights .stax-unit{font-size:.6em;letter-spacing:0}
+.stax-highlight-note{font:400 12px/1.65 var(--body);color:var(--dim);max-width:850px;margin:13px auto 0}
+.stax-method-figure{max-width:940px;margin-inline:auto!important}
+.stax-method-figure img{max-height:770px!important}
+.ugg-page[data-project="stax"] caption{caption-side:bottom;padding:15px 18px;text-align:left;font:400 12px/1.6 var(--body);color:var(--dim);background:var(--surface)}
+.ugg-page[data-project="stax"] table.results tbody th{font-weight:500}
+.ugg-page[data-project="stax"] .stax-results{font-variant-numeric:tabular-nums}
+.ugg-page[data-project="stax"] .stax-results td{white-space:nowrap}
+.ugg-page[data-project="stax"] .stax-results td:last-child{font-weight:400;color:var(--text)}
+.stax-results td>span{color:var(--dim)}
+.stax-results td>strong{font-weight:600;color:var(--axis-z)}
+.stax-protocol{margin-top:27px;color:var(--dim);font-size:14px;line-height:1.75}
+.ugg-page .stax-protocol h3{font-size:16px;margin:0 0 10px}
+.stax-protocol p{margin:0 0 12px}
+.stax-protocol strong{color:var(--text);font-weight:500}
+.stax-retention{margin-top:27px;padding:24px 27px;border:1px solid var(--line);border-left:3px solid var(--axis-z);border-radius:0 12px 12px 0;background:var(--surface)}
+.stax-retention .number{font:400 10px/1.4 var(--mono);letter-spacing:.08em;color:var(--axis-z)}
+.ugg-page .stax-retention h3{font-size:18px;margin:9px 0 11px}
+.stax-retention p{font-size:14px;line-height:1.75;color:var(--dim);margin:0}
+.stax-retention strong{color:var(--text)}
+.stax-real-table{max-width:var(--measure);margin:25px auto 0}
+.ugg-page[data-project="stax"] figcaption code{font-size:.95em}
+@media(max-width:760px){
+  .stax-highlights{gap:10px;grid-template-columns:1fr 1fr;max-width:540px}
+  .stax-highlights>div{padding:17px 18px}
+  .stax-highlights>div:last-child{grid-column:1/-1;text-align:center}
+  .stax-highlights dt{font-size:10px}
+  .stax-highlights dd{font-size:31px}
+  .stax-highlights dd>span:not(.stax-arrow):not(.stax-unit){font-size:12px}
+  .stax-highlight-note{max-width:540px;font-size:11px}
+  .ugg-page[data-project="stax"] .stax-results{min-width:495px}
+  .stax-protocol,.stax-retention p{font-size:13px}
+  .stax-retention{padding:20px}
+  .ugg-page[data-project="stax"] caption{padding:12px;font-size:11px}
+}
+@media(max-width:420px){
+  .stax-eyebrow{font-size:9px;letter-spacing:.07em}
+  .stax-highlights>div{padding:16px 13px}
+  .stax-highlights dt{font-size:9px}
+}

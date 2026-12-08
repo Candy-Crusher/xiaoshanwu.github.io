@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html data-project-template="ugg" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>STAX: Continual Robot Learning via Evolving Structured Code Abstractions</title>
+  <meta name="description" content="STAX learns reusable robot skills through an exploration–compilation loop that evolves a hierarchical, object-oriented code library.">
+  <meta property="og:title" content="STAX: Continual Robot Learning via Evolving Structured Code Abstractions">
+  <meta property="og:description" content="Continual robot learning through evolving structured code abstractions. Preliminary results on 125 RoboCasa365 tasks, 76 unseen tasks, and transfer to Franka Research 3.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://candy-crusher.github.io/xiaoshanwu.github.io/projects/stax/">
+  <meta property="og:image" content="https://candy-crusher.github.io/xiaoshanwu.github.io/projects/stax/assets/overview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <meta name="project-template" content="ugg-20261012-v1">
+  <link rel="canonical" href="https://candy-crusher.github.io/xiaoshanwu.github.io/projects/stax/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../assets/ugg-template.css?v=ugg-20261012-v1">
+  <link rel="stylesheet" href="assets/stax.css?v=1">
+  <script>try{const t=localStorage.getItem('research-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(_){}</script>
+</head>
+<body class="ugg-page" data-project="stax" id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="ugg-top" aria-label="Project navigation">
+    <div class="ugg-wrap">
+      <a class="brand" href="#top">STAX</a>
+      <div class="navlinks">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#real-world">Real-world transfer</a>
+        <a href="#citation">BibTeX</a>
+      </div>
+      <a class="nav-back" href="../../#publications">← Research</a>
+      <button class="theme-toggle" type="button" aria-label="Switch color theme">◐</button>
+    </div>
+  </nav>
+
+  <header class="ugg-header" id="paper">
+    <div class="ugg-wrap">
+      <p class="stax-eyebrow">STructured Abstractions from eXperience</p>
+      <h1><span class="m">STAX</span>: Continual Robot Learning via Evolving Structured Code Abstractions</h1>
+      <div class="authors">
+        <a class="au" href="https://openreview.net/profile?id=~Zhiyi_Li2" target="_blank" rel="noopener">Zhiyi Li</a>,
+        <a class="au" href="../../">Xiaoshan Wu</a>,
+        <a class="au" href="https://openreview.net/profile?id=~Feiyang_Wu2" target="_blank" rel="noopener">Feiyang Wu</a>,
+        <a class="au" href="https://openreview.net/profile?id=~Hang_Le2" target="_blank" rel="noopener">Hang Le</a>,
+        <a class="au" href="https://openreview.net/profile?id=~Zhenting_Qi1" target="_blank" rel="noopener">Zhenting Qi</a>,
+        <a class="au" href="https://openreview.net/profile?id=~Ruojin_Cai1" target="_blank" rel="noopener">Ruojin Cai</a>,
+        <a class="au" href="https://openreview.net/profile?id=~Haonan_Chen6" target="_blank" rel="noopener">Haonan Chen</a>,
+        <a class="au" href="https://openreview.net/profile?id=~Weirui_Ye1" target="_blank" rel="noopener">Weirui Ye</a>,
+        <a class="au" href="https://openreview.net/profile?id=~Yilun_Du1" target="_blank" rel="noopener">Yilun Du</a>
+      </div>
+      <p class="venue">Preprint · 2026</p>
+      <div class="links">
+        <a href="#citation">BibTeX</a>
+      </div>
+      <p class="tldr"><span class="k">TL;DR</span>STAX enables continual robot learning through an exploration–compilation loop that builds hierarchical, object-oriented code abstractions from experience. The evolving library retains prior skills and transfers to unseen tasks and real-world robots.</p>
+      <dl class="stax-highlights" aria-label="Experimental overview">
+        <div><dt>Continual learning</dt><dd>125 <span>RoboCasa365 tasks</span></dd></div>
+        <div><dt>Forward transfer</dt><dd>76 <span>unseen composite tasks</span></dd></div>
+        <div><dt>Zero-shot success</dt><dd>5.8 <span class="stax-arrow" aria-label="to">→</span> 31.8<span class="stax-unit">%</span><span>same solver, with the final library</span></dd></div>
+      </dl>
+      <p class="stax-highlight-note">Preliminary results. Zero-shot comparison: gpt-6.2-sol, without a learned library versus the final consolidated library.</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ugg-section hero-teaser" id="teaser" aria-label="STAX at a glance">
+      <div class="ugg-wrap">
+        <figure class="figure hero-figure figbox">
+          <a class="figure-link" href="assets/overview.png" aria-label="Enlarge the original STAX overview figure">
+            <img src="assets/overview.png" width="2064" height="592" loading="eager" decoding="async" alt="STAX overview: an exploration–compilation loop grows a layered code library, with refined unseen-task success comparisons and photographs of a Franka robot.">
+          </a>
+          <figcaption>Original Figure 1. Exploration and compilation build a reusable hierarchy of robot code. Both plots show <strong>refined success after debugging</strong>; zero-shot results are reported separately below.<span class="zoom-hint">Click to enlarge ↗</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ugg-section" id="overview">
+      <div class="ugg-wrap">
+        <h2>Learning through reusable abstractions</h2>
+        <p class="lede">Experience becomes a shared code library that can be inspected, composed, and refined.</p>
+        <div class="prose measure">
+          <p>STAX alternates between solving individual tasks and consolidating what those solutions have in common. Parallel exploration agents write and debug task programs using a frozen shared library. A compilation agent then reviews their solutions and execution evidence, refactors reusable mechanisms, and updates the library for the next round.</p>
+          <p>Starting from basic robot interfaces, perception and motion routines, and object-oriented base classes, the library develops multiple levels of abstraction. Motion primitives support closed-loop skills; shared skills support concise task plans. Composition and inheritance let new tasks reuse earlier mechanisms while improvements to common code can benefit existing tasks.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ugg-section" id="method">
+      <div class="ugg-wrap">
+        <h2>Explore. Compile. Reuse.</h2>
+        <p class="lede">An alternating learning loop separates task exploration from changes to shared abstractions.</p>
+        <div class="steps">
+          <div class="step"><span class="number">01 / EXPLORE</span><h3>Solve with a frozen library</h3><p>Parallel agents write task specifications and temporary scratch code. Bounded debug rollouts, execution logs, camera keyframes, and skill diagnostics guide refinement.</p></div>
+          <div class="step"><span class="number">02 / COMPILE</span><h3>Consolidate common mechanisms</h3><p>A compilation agent reviews solutions across tasks, refactors shared code, and updates affected specifications. Scratch code is removed and the revised library is frozen.</p></div>
+          <div class="step"><span class="number">03 / REUSE</span><h3>Compose a new task</h3><p>A solver identifies objects, expresses goals, and calls existing abstractions. The library stays fixed while the new task specification is written and evaluated.</p></div>
+        </div>
+        <figure class="figure full figbox stax-method-figure">
+          <a class="figure-link" href="assets/method.png" aria-label="Enlarge the original STAX method figure">
+            <img src="assets/method.png" width="1518" height="1299" loading="lazy" decoding="async" alt="Parallel exploration feeds a compilation agent. The shared codebase forms task specifications, composite skills, motion primitives, base actions, and perception tools, connected by composition and object-oriented inheritance.">
+          </a>
+          <figcaption>Original Figure 2. The exploration–compilation loop grows a hierarchy with both composition and inheritance. For example, <code>Transfer</code> composes manipulation skills, while related closing behaviors specialize <code>Close</code> and <code>Actuate</code>.<span class="zoom-hint">Click to enlarge ↗</span></figcaption>
+        </figure>
+        <p class="table-note">The initial system includes a fixed robot interface and basic perception and motion routines. Learned abstractions organize these capabilities into shared skills; the library does not start from an empty robot stack.</p>
+      </div>
+    </section>
+
+    <section class="ugg-section" id="results">
+      <div class="ugg-wrap">
+        <h2>Transfer to 76 unseen tasks</h2>
+        <p class="lede">The same solver benefits from writing over the learned library.</p>
+        <div class="table-wrap" role="region" tabindex="0" aria-label="Success rates on unseen RoboCasa365 tasks, from Table II">
+          <table class="results stax-results">
+            <caption>Success rate (%). Each pair compares no learned library → final consolidated library.</caption>
+            <thead><tr><th scope="col">Solver</th><th scope="col">Effort</th><th scope="col">Zero-shot</th><th scope="col">Refined</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">gpt-6.2-sol</th><td>xHigh</td><td><span>5.8</span> → <strong>31.8</strong></td><td><span>26.2</span> → <strong>41.9</strong></td></tr>
+              <tr><th scope="row">Haiku 5.5</th><td>Medium</td><td><span>3.1</span> → <strong>25.1</strong></td><td><span>5.7</span> → <strong>31.7</strong></td></tr>
+              <tr><th scope="row">gpt-6-luna</th><td>Medium</td><td><span>0.4</span> → <strong>13.6</strong></td><td><span>0.5</span> → <strong>26.9</strong></td></tr>
+              <tr><th scope="row">Qwen3.8-27B</th><td>xHigh</td><td><span>1.2</span> → <strong>22.6</strong></td><td><span>2.8</span> → <strong>25.6</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="stax-protocol measure">
+          <h3>Evaluation protocol</h3>
+          <p>Table II evaluates 76 unseen RoboCasa365 composite tasks on 20 hidden layouts per task. The learned library remains frozen. <strong>Zero-shot</strong> uses no debug rollouts; <strong>refined</strong> allows up to 15. The no-library baseline receives the fixed robot interface and basic types.</p>
+          <p>The <strong>31.8%</strong> zero-shot result uses the final library after a brief post-stream consolidation phase. At the immediate 125-task checkpoint, the corresponding result is <strong>30.7%</strong> (Table III).</p>
+        </div>
+        <div class="stax-retention measure">
+          <span class="number">EARLIER SKILLS</span>
+          <h3>Atomic-task performance is retained</h3>
+          <p>On the first 65 single-stage tasks, success is <strong>67.8%</strong> after Phase 1 and <strong>70.0%</strong> with the final library, after 60 multi-stage tasks enter the stream. Performance on the hardest task group remains limited; the complete phase-level results are in Table I.</p>
+        </div>
+        <p class="table-note">These are preliminary experiments against a no-library baseline. Controlled comparisons with flat skill libraries and unstructured compilation are planned. The reported tables do not include repeated-run uncertainty estimates.</p>
+      </div>
+    </section>
+
+    <section class="ugg-section" id="real-world">
+      <div class="ugg-wrap">
+        <h2>Transfer across embodiments</h2>
+        <p class="lede">Shared abstractions support tabletop manipulation after low-level adaptation to Franka Research 3.</p>
+        <div class="prose measure">
+          <p>The RoboCasa library is adapted to a fixed-base Franka Research 3 in a calibrated MuJoCo simulation and then on physical hardware. Updates are confined to the lower robot and perception layers; the skill layer, geometric relations, and verifiers are preserved.</p>
+          <p>After adaptation, the library is frozen. Haiku 5.5 writes each task specification with five simulation debug rollouts, and the resulting program is deployed without task-specific real-world iteration or tuning.</p>
+        </div>
+        <div class="table-wrap stax-real-table" role="region" tabindex="0" aria-label="Real-world task success after library adaptation, from Table IV">
+          <table class="results">
+            <caption>Successful executions across ten randomized physical layouts per task.</caption>
+            <thead><tr><th scope="col">Task</th><th scope="col">No library</th><th scope="col">With library</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Swap stacked cubes</th><td>3 / 10</td><td>9 / 10</td></tr>
+              <tr><th scope="row">Insert pen into cup</th><td>5 / 10</td><td>7 / 10</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Table IV. This two-task study follows simulation and hardware adaptation of the library. Running the full continual exploration–compilation loop on physical robots is future work.</p>
+      </div>
+    </section>
+
+    <section class="ugg-section" id="citation">
+      <div class="ugg-wrap">
+        <h2>BibTeX</h2>
+        <div class="citation">
+          <pre><code id="bibtex">@misc{li2026stax,
+  title = {Continual Robot Learning via Evolving Structured Code Abstractions},
+  author = {Zhiyi Li and Xiaoshan Wu and Feiyang Wu and Hang Le and Zhenting Qi and Ruojin Cai and Haonan Chen and Weirui Ye and Yilun Du},
+  year = {2026},
+  note = {Preprint},
+  url = {https://candy-crusher.github.io/xiaoshanwu.github.io/projects/stax/}
+}</code></pre>
+          <div class="citation-tools"><button class="copy-button" data-copy="bibtex" type="button">Copy BibTeX</button><span class="copy-status" id="copy-status" role="status" aria-live="polite"></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ugg-footer">
+    <div class="ugg-wrap">
+      <p>STAX · Research project</p>
+      <nav class="project-links" aria-label="Other research projects">
+        <a href="../sandbox/">S4NDBOX</a><a href="../stax/" aria-current="page">STAX</a><a href="../roboprobe/">RoboProbe</a><a href="../videossm/">VideoSSM</a><a href="../eag3r/">EAG3R</a><a href="../game/">GaMe</a><a href="../lifr-seg/">LiFR-Seg</a><a href="../lifr-v2/">LiFR v2</a><a href="../evsplat/">EVSplat</a>
+      </nav>
+      <p><a href="../../">Home</a> · <a href="../../#about">About</a> · <a href="../../#experience">Experience</a> · <a href="../../#research">Research</a></p>
+      <p class="fine">Layout adapted from <a href="https://github.com/sky-lzy/UGG-website">UGG</a> and <a href="https://github.com/mose3-tracker/mose3-tracker.github.io">MoSE3</a>. Figures and results are from the STAX manuscript.</p>
+    </div>
+  </footer>
+  <dialog id="figure-dialog" aria-label="Enlarged original research figure">
+    <button class="close" type="button">Close ×</button><img alt=""><p class="dialog-caption"></p>
+  </dialog>
+  <script defer src="../assets/ugg-template.js?v=ugg-20261012-v1"></script>
+</body>
+</html>

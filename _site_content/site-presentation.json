@@ -401,8 +401,8 @@
       "source_title": "Continual Robot Learning via Evolving Structured Code Abstractions",
       "resources": [
         {
-          "label": "Paper",
-          "url": "https://openreview.net/forum?id=OBUrCtv5lh",
+          "label": "Project",
+          "url": "projects/stax/",
           "home": true,
           "figure": false
         }
@@ -415,7 +415,7 @@
       "resources": [
         {
           "label": "Project",
-          "url": "https://sky-lzy.github.io/UGG-website/",
+          "url": "https://ugg-model.github.io/",
           "home": true,
           "figure": false
         },

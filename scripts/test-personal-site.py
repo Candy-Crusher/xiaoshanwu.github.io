@@ -131,11 +131,13 @@ def static_checks():
         assert [text(author).rstrip('.') for author in stax.select('.pub-author')][:2] == ['Zhiyi Li', 'Xiaoshan Wu']
         assert len(stax.select('.pub-author')) == 9 and not stax.select('.pub-author sup')
         assert text(stax.select_one('.research-meta')) == 'Under review'
-        assert stax.select_one('.research-links a[href="https://openreview.net/forum?id=OBUrCtv5lh"]').get_text(strip=True) == 'Paper'
+        assert [text(a) for a in stax.select('.research-links a')] == ['Project']
         assert norm(text(ugg.select_one('.pub-authors'))) == norm(builder.plain(authors_markup(load_details()['papers']['pub-ugg'], load_details()['profiles'])))
         assert norm(text(ugg.select_one('.research-meta'))) == norm('NeurIPS, 2026.')
         assert not ugg.select('.research-role, .pub-author-self sup')
-        assert ugg.select_one('a[href="https://sky-lzy.github.io/UGG-website/"]')
+        assert ugg.select_one('.pub-title a[href="https://ugg-model.github.io/"]')
+        assert stax.select_one('.pub-title a[href="projects/stax/"]')
+        assert stax.select_one('.research-links a[href="projects/stax/"]').get_text(strip=True) == 'Project'
         assert ugg.select_one('a[href="assets/bibtex/kiruga2026ugg.bib"]')
     bibtex = (ROOT/'assets/bibtex/kiruga2026ugg.bib').read_text()
     assert '@inproceedings{kiruga2026ugg,' in bibtex and 'year={2026}' in bibtex

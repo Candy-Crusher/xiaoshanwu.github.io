@@ -1,6 +1,6 @@
 {
   "source": "cv/2027-internships/02_Xiaoshan_Wu_NVIDIA_Robotics_JR2025647.tex",
-  "source_git_blob": "5222f835a58d4aa176f8dfba9dcbc15bb01d5bec",
+  "source_git_blob": "161316ac2a8bd1fe0eb1a69a66dae11a1eebe9e0",
   "graduation": "Aug. 2027",
   "interests": [
     "My research aims to build <strong>generalizable and efficient physical agents</strong> through <strong>self-evolving robotic cognitive systems</strong> powered by vision foundation models. My work spans geometric perception (EAG3R, LiFR, LiFR v2), spatial reasoning (GaMe), video memory (VideoSSM), and <strong>verifiable 4D world–action models</strong> (S4NDBOX). With <strong>STAX</strong>, I study how agents turn task experience into reusable, hierarchical code abstractions that support continual learning and transfer to new tasks. Together, these directions connect reliable perception and prediction with the accumulation and reuse of robot skills."
@@ -133,7 +133,7 @@
       "venue": "Under review",
       "role": "",
       "summary": "STAX enables continual robot learning through an exploration–compilation loop that builds hierarchical, object-oriented code abstractions from experience. The evolving library retains prior skills and transfers to unseen tasks and real-world robots.",
-      "project_url": "https://openreview.net/forum?id=OBUrCtv5lh",
+      "project_url": "https://candy-crusher.github.io/xiaoshanwu.github.io/projects/stax/",
       "group": 1
     },
     {
@@ -142,7 +142,7 @@
       "venue": "<strong>NeurIPS 2026</strong>.",
       "role": "",
       "summary": "",
-      "project_url": null,
+      "project_url": "https://ugg-model.github.io/",
       "group": 1
     },
     {

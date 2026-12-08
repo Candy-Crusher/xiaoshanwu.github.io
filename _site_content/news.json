@@ -11,7 +11,7 @@
       "paper_ids": ["pub-stax"],
       "html": "Research update: <a href=\"#pub-stax\">STAX</a> turns robot experience into an evolving library of reusable code abstractions for continual learning. <em>Under review.</em>",
       "month_basis": "Website research update on 2026-12-07, based on the user-provided manuscript and submission record; this is not a claimed publication or release date.",
-      "sources": ["User-provided STAX manuscript, Abstract", "User-provided OpenReview submission record", "https://openreview.net/forum?id=OBUrCtv5lh"]
+      "sources": ["User-provided STAX manuscript, Abstract", "User-provided submission record"]
     },
     {
       "id": "neurips-2026",

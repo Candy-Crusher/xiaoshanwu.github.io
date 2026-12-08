@@ -323,7 +323,9 @@ def research_page(cfg, papers, cv, embedded=False):
             if p['group'] != group_idx:
                 continue
             v = cfg['papers'][id]
-            dest = p['project_url'] or next((x['url'] for x in v['resources'] if x['label']=='Paper'), None)
+            dest = (next((x['url'] for x in v['resources'] if x['label']=='Project'), None)
+                    or p['project_url']
+                    or next((x['url'] for x in v['resources'] if x['label']=='Paper'), None))
             title = link(dest, esc(p['title'])) if dest else esc(p['title'])
             image = media(v, dest) if dest else ''
             summary = '<p class="research-summary">'+esc(v['summary'])+'</p>' if v.get('summary') else ''

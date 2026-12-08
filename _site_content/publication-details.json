@@ -162,14 +162,13 @@
       "tldr": "STAX enables continual robot learning through an exploration–compilation loop that builds hierarchical, object-oriented code abstractions from experience. The evolving library retains prior skills and transfers to unseen tasks and real-world robots.",
       "sources": [
         "User-provided OpenReview title, complete nine-author byline and second-author confirmation, 2026-12-07",
-        "https://openreview.net/forum?id=OBUrCtv5lh",
         "User-provided STAX manuscript, Abstract; TLDR rewritten from the abstract at the user's request, 2026-12-07"
       ],
-      "note": "Xiaoshan Wu is the second author, as confirmed by the user. No equal-contribution marks are assigned. The TLDR summarizes the provided abstract. The public website retains its existing under-review status convention.",
+      "note": "Xiaoshan Wu is the second author, as confirmed by the user. No equal-contribution marks are assigned. The TLDR summarizes the provided abstract. The manuscript is not publicly released; the author requested a Project link without a Paper or PDF link. The public website retains its existing under-review status convention.",
       "resources": [
         {
-          "label": "Paper",
-          "url": "https://openreview.net/forum?id=OBUrCtv5lh"
+          "label": "Project",
+          "url": "projects/stax/"
         }
       ],
       "byline": "Zhiyi Li | Xiaoshan Wu | Feiyang Wu | Hang Le | Zhenting Qi | Ruojin Cai | Haonan Chen | Weirui Ye | Yilun Du",
@@ -192,10 +191,16 @@
       "status": "published",
       "tldr": "A single generative model completes RGB video, depth, and camera geometry from partial observations.",
       "sources": [
+        "https://arxiv.org/abs/2611.14440",
+        "https://ugg-model.github.io/",
         "https://sky-lzy.github.io/UGG-website/",
         "assets/bibtex/kiruga2026ugg.bib"
       ],
       "resources": [
+        {
+          "label": "Project",
+          "url": "https://ugg-model.github.io/"
+        },
         {
           "label": "Paper",
           "url": "https://sky-lzy.github.io/UGG-website/assets/ugg-paper.pdf"
