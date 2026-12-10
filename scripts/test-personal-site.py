@@ -81,8 +81,8 @@ def static_checks():
     assert text(biography).startswith('I am a Visiting Scholar at Harvard University')
     assert norm(text(biography)) == norm(builder.plain(cfg['home']['identity']))
     assert norm(text(home.select_one('.research-lead'))) == norm(builder.plain(cfg['home']['research_statement']))
-    assert 'generalizable and efficient physical agents' in text(home.select_one('.research-lead'))
-    assert home.select_one('.research-lead a[href="#pub-stax"]')
+    assert 'generalizable, physically grounded robotic agents' in text(home.select_one('.research-lead'))
+    assert [text(n) for n in home.select('.research-lead strong')] == ['verifiable 4D world models', 'evolving program abstractions']
     assert len(home.select('.profile-copy > p')) == 2
     for label, url in builder.MENTOR_PROFILES.items():
         assert any(text(a) == label and a['href'] == url for a in biography.select('a'))
