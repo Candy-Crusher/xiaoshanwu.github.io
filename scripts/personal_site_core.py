@@ -281,7 +281,7 @@ def home_page(cfg, papers, cv, data):
     interests = cfg['home']['research_statement']
     content = f'''<section class="profile" id="welcome" aria-labelledby="name">
 <div class="profile-heading"><h1 id="name">Xiaoshan Wu <span lang="zh">吴小山</span></h1></div>
-<figure class="portrait"><img src="images/research/profile.webp" alt="Xiaoshan Wu" width="170" height="222" decoding="async" fetchpriority="high"></figure>
+<figure class="portrait" style="overflow:hidden;border-radius:2px"><img src="images/research/profile-20261215.webp" alt="Xiaoshan Wu" width="170" height="222" decoding="async" fetchpriority="high" style="transform:scale(2.5);transform-origin:52% 25%"></figure>
 <div class="profile-copy"><p class="biography">{mentor_links(cfg['home']['identity'])}</p><p class="research-lead" id="research-interests">{interests}</p><nav class="contact-links" aria-label="Contact and profiles">{contacts}</nav></div>
 </section>'''
     # One visible record replaces both the former featured list and Research.
