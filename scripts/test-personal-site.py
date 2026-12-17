@@ -96,6 +96,10 @@ def static_checks():
         items = doc.select('.publication-list > li')
         assert len(items) == 18 and len(doc.select('.lead-papers > li')) == 9 and len(doc.select('.collaborative-papers > li')) == 9
         lead_entries = doc.select('.lead-papers > li')
+        for paper_id in ('pub-evsplat', 'pub-lifr-v2'):
+            byline = doc.select_one(f'#{paper_id} .pub-authors')
+            assert text(byline.select_one('.pub-author-self sup')) == '*†'
+            assert [text(mark) for mark in byline.select('sup')] == ['*', '*†']
         assert all(entry in lead_entries for entry in items if 'project lead' in entry.get('data-author-role', '').lower())
         assert doc.select_one('#pub-roboprobe .research-links a[href="https://candy-crusher.github.io/xiaoshanwu.github.io/projects/roboprobe/"]').get_text(strip=True) == 'Project'
         for item, paper in zip(items, cv['papers']):

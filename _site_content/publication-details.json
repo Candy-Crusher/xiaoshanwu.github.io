@@ -125,7 +125,7 @@
       "sources": [
         "projects/evsplat/index.html"
       ],
-      "byline": "Yifei Yu* | Xiaoshan Wu* | Xiaoyang Lyu | Zhongrui Wang | Xiaojuan Qi"
+      "byline": "Yifei Yu* | Xiaoshan Wu*† | Xiaoyang Lyu | Zhongrui Wang | Xiaojuan Qi"
     },
     "pub-lifr-v2": {
       "source_title": "LiFR v2: Completion-Augmented Event Propagation for High-Rate Dense Prediction",
@@ -136,7 +136,7 @@
       "sources": [
         "https://arxiv.org/abs/2609.25803"
       ],
-      "byline": "Tao Wan* | Xiaoshan Wu* | Yifei Yu | Bo Wang | Xiaoyang Lyu | Muxin Liu | Aoxuan Pan | Zhongrui Wang | Xiaojuan Qi"
+      "byline": "Tao Wan* | Xiaoshan Wu*† | Yifei Yu | Bo Wang | Xiaoyang Lyu | Muxin Liu | Aoxuan Pan | Zhongrui Wang | Xiaojuan Qi"
     },
     "pub-spiking-depth": {
       "source_title": "Event-Based Depth Prediction With Deep Spiking Neural Network",

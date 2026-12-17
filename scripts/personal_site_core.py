@@ -315,7 +315,7 @@ def research_page(cfg, papers, cv, embedded=False):
     for group_idx, heading, anchor in [(0,'Lead-Author Work','first-author-work'),(1,'Co-Authored Work','collaborative-work')]:
         content += f'<section class="publication-group" aria-labelledby="{anchor}"><h3 class="publication-group-title" id="{anchor}">{heading}</h3>'
         if group_idx == 0:
-            content += '<p class="section-note">* Equal contribution · † Co-senior author</p>'
+            content += '<p class="section-note">* Equal contribution · † Project lead (EVSplat, LiFR v2) or co-senior author (RoboProbe)</p>'
         list_class = 'lead-papers' if group_idx == 0 else 'collaborative-papers'
         start = 1 if group_idx == 0 else 1 + sum(p['group'] == 0 for p in papers.values())
         content += f'<ol class="publication-list {list_class}" start="{start}">'
