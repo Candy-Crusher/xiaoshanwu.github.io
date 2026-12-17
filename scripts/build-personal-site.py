@@ -11,7 +11,7 @@ import json
 import re
 from bs4 import BeautifulSoup
 import personal_site_core as core
-from publication_style import apply_publication_style
+from publication_style import apply_publication_style, load_details
 from site_favicon import apply_favicon
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,8 +74,13 @@ def parse_cv():
         entry['details'] = visible_details
     # A public status is not a disclosure of the venue currently reviewing it.
     # Keep accepted venues, preprints, authors, order and all resource links.
+    accepted = {core.normalized(record['source_title']): record
+                for record in load_details()['papers'].values() if record['status'] == 'accepted'}
     for paper in cv['papers']:
-        if re.search(r'\bunder review\b', plain(paper['venue']), re.I):
+        record = accepted.get(core.normalized(paper['title']))
+        if record:
+            paper['venue'] = f"{record['venue']} {record['year']}"
+        elif re.search(r'\bunder review\b', plain(paper['venue']), re.I):
             paper['venue'] = 'Under review'
     return cv
 

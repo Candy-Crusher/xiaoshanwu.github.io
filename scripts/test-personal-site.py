@@ -43,6 +43,8 @@ def static_checks():
     for original in raw_cv['papers']:
         visible = visible_by_title[original['title']]
         expected = 'Under review' if 'under review' in builder.plain(original['venue']).lower() else original['venue']
+        if original['title'] == load_details()['papers']['pub-world-action-model']['source_title']:
+            expected = 'ICLR 2027'
         assert visible['venue'] == expected
         assert {k:v for k,v in visible.items() if k!='venue'} == {k:v for k,v in original.items() if k!='venue'}
 

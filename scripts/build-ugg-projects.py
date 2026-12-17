@@ -120,7 +120,7 @@ def transform_five(doc,source,slug):
 def transform_legacy(doc,source,slug):
  scripts=[deepcopy(s) for s in source.find_all('script')];nav=[];main=tag(doc,'main',id='main')
  if slug=='sandbox':
-  header=make_header(doc,slug,text(source.select_one('h1')),inner(source.select_one('.publication-authors')),'','','Working draft · Under review',[('Interactive 4D','#rdf-single-view'),('Robot demos','#sim2real'),('BibTeX','#BibTeX')],'Explicit 4D prediction connects visual imagination to robot control, guiding actions and checking geometric agreement before execution.')
+  header=make_header(doc,slug,text(source.select_one('h1')),inner(source.select_one('.publication-authors')),'','','ICLR 2027 · Working draft',[('Interactive 4D','#rdf-single-view'),('Robot demos','#sim2real'),('BibTeX','#BibTeX')],'Explicit 4D prediction connects visual imagination to robot control, guiding actions and checking geometric agreement before execution.')
   teaser=source.select_one('section.teaser');sec,w=section(doc,'teaser',classes='hero-teaser');wrap=tag(doc,'div',**{'class':'legacy-content figbox'});wrap.append(deepcopy(teaser.select_one('.hero-body')));w.append(wrap);main.append(sec)
   ids=['abstract','method','results','rdf-single-view','sim2real','BibTeX'];labels=['Abstract','Method','Results','Interactive 4D','Sim-to-real','BibTeX']
   originals=[s for s in source.find_all('section') if 'section' in s.get('class',[])]

@@ -5,6 +5,20 @@
   "count_scope": "Confirmed accepted papers in CV02 plus user-confirmed publication-additions.json records. Counts are per conference edition. VideoSSM remains a preprint and is not counted as an acceptance.",
   "entries": [
     {
+      "id": "iclr-2027",
+      "month": "2026-12",
+      "kind": "conference_acceptance",
+      "venue": "ICLR 2027",
+      "paper_ids": [
+        "pub-world-action-model"
+      ],
+      "html": "One paper accepted to <strong>ICLR 2027</strong>: <a href=\"#pub-world-action-model\">S4NDBOX</a>.",
+      "month_basis": "Acceptance confirmed by the author in December 2026.",
+      "sources": [
+        "_site_content/publication-details.json"
+      ]
+    },
+    {
       "id": "neurips-2026",
       "month": "2026-09",
       "kind": "conference_acceptance",
