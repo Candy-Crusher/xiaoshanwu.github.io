@@ -1,7 +1,7 @@
 {
   "source": "cv/2027-internships/02_Xiaoshan_Wu_NVIDIA_Robotics_JR2025647.tex",
-  "source_git_blob": "161316ac2a8bd1fe0eb1a69a66dae11a1eebe9e0",
-  "graduation": "Aug. 2027",
+  "source_git_blob": "6ebb8539a89fc0c546cfe28528d27552122144dc",
+  "graduation": "July 2027",
   "interests": [
     "My research aims to build <strong>generalizable and efficient physical agents</strong> through <strong>self-evolving robotic cognitive systems</strong> powered by vision foundation models. My work spans geometric perception (EAG3R, LiFR, LiFR v2), spatial reasoning (GaMe), video memory (VideoSSM), and <strong>verifiable 4D world–action models</strong> (S4NDBOX). With <strong>STAX</strong>, I study how agents turn task experience into reusable, hierarchical code abstractions that support continual learning and transfer to new tasks. Together, these directions connect reliable perception and prediction with the accumulation and reuse of robot skills."
   ],
@@ -22,7 +22,7 @@
       "dates": "Sep. 2023 – Present",
       "details": [
         "<strong>Awards:</strong> Hong Kong PhD Fellowship (<strong>HKPFS, Top Tier</strong>), HKU Presidential Scholarship.",
-        "<strong>Advisor:</strong> Xiaojuan Qi. <strong>Expected graduation:</strong> Aug. 2027."
+        "<strong>Advisor:</strong> Xiaojuan Qi. <strong>Expected graduation:</strong> July 2027."
       ]
     },
     {
